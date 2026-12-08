@@ -229,6 +229,26 @@ class StudentPlacementSearchEqualsTypedDict(TypedDict):
     r"""The year the placement was archived for the student, in the format YYYY_YYYY where the first year is the autumn and the second year is the spring."""
     archived_at: NotRequired[Nullable[datetime]]
     r"""The timestamp the placement was archived for the student"""
+    attendance_minutes_ht: NotRequired[Nullable[int]]
+    r"""Minutes of presence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+    attendance_minutes_vt: NotRequired[Nullable[int]]
+    r"""Minutes of presence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+    absence_unreported_minutes_ht: NotRequired[Nullable[int]]
+    r"""Minutes of unreported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+    absence_unreported_minutes_vt: NotRequired[Nullable[int]]
+    r"""Minutes of unreported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+    absence_reported_minutes_ht: NotRequired[Nullable[int]]
+    r"""Minutes of reported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+    absence_reported_minutes_vt: NotRequired[Nullable[int]]
+    r"""Minutes of reported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+    absence_partial_unreported_minutes_ht: NotRequired[Nullable[int]]
+    r"""Minutes of partial unreported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+    absence_partial_unreported_minutes_vt: NotRequired[Nullable[int]]
+    r"""Minutes of partial unreported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+    absence_partial_reported_minutes_ht: NotRequired[Nullable[int]]
+    r"""Minutes of partial reported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+    absence_partial_reported_minutes_vt: NotRequired[Nullable[int]]
+    r"""Minutes of partial reported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
 
 
 class StudentPlacementSearchEquals(BaseModel):
@@ -329,6 +349,56 @@ class StudentPlacementSearchEquals(BaseModel):
     ] = UNSET
     r"""The timestamp the placement was archived for the student"""
 
+    attendance_minutes_ht: Annotated[
+        OptionalNullable[int], pydantic.Field(alias="attendanceMinutesHT")
+    ] = UNSET
+    r"""Minutes of presence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+
+    attendance_minutes_vt: Annotated[
+        OptionalNullable[int], pydantic.Field(alias="attendanceMinutesVT")
+    ] = UNSET
+    r"""Minutes of presence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+
+    absence_unreported_minutes_ht: Annotated[
+        OptionalNullable[int], pydantic.Field(alias="absenceUnreportedMinutesHT")
+    ] = UNSET
+    r"""Minutes of unreported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+
+    absence_unreported_minutes_vt: Annotated[
+        OptionalNullable[int], pydantic.Field(alias="absenceUnreportedMinutesVT")
+    ] = UNSET
+    r"""Minutes of unreported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+
+    absence_reported_minutes_ht: Annotated[
+        OptionalNullable[int], pydantic.Field(alias="absenceReportedMinutesHT")
+    ] = UNSET
+    r"""Minutes of reported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+
+    absence_reported_minutes_vt: Annotated[
+        OptionalNullable[int], pydantic.Field(alias="absenceReportedMinutesVT")
+    ] = UNSET
+    r"""Minutes of reported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+
+    absence_partial_unreported_minutes_ht: Annotated[
+        OptionalNullable[int], pydantic.Field(alias="absencePartialUnreportedMinutesHT")
+    ] = UNSET
+    r"""Minutes of partial unreported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+
+    absence_partial_unreported_minutes_vt: Annotated[
+        OptionalNullable[int], pydantic.Field(alias="absencePartialUnreportedMinutesVT")
+    ] = UNSET
+    r"""Minutes of partial unreported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+
+    absence_partial_reported_minutes_ht: Annotated[
+        OptionalNullable[int], pydantic.Field(alias="absencePartialReportedMinutesHT")
+    ] = UNSET
+    r"""Minutes of partial reported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+
+    absence_partial_reported_minutes_vt: Annotated[
+        OptionalNullable[int], pydantic.Field(alias="absencePartialReportedMinutesVT")
+    ] = UNSET
+    r"""Minutes of partial reported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
@@ -356,6 +426,16 @@ class StudentPlacementSearchEquals(BaseModel):
                 "endDate",
                 "archiveYear",
                 "archivedAt",
+                "attendanceMinutesHT",
+                "attendanceMinutesVT",
+                "absenceUnreportedMinutesHT",
+                "absenceUnreportedMinutesVT",
+                "absenceReportedMinutesHT",
+                "absenceReportedMinutesVT",
+                "absencePartialUnreportedMinutesHT",
+                "absencePartialUnreportedMinutesVT",
+                "absencePartialReportedMinutesHT",
+                "absencePartialReportedMinutesVT",
             ]
         )
         nullable_fields = set(
@@ -380,6 +460,16 @@ class StudentPlacementSearchEquals(BaseModel):
                 "endDate",
                 "archiveYear",
                 "archivedAt",
+                "attendanceMinutesHT",
+                "attendanceMinutesVT",
+                "absenceUnreportedMinutesHT",
+                "absenceUnreportedMinutesVT",
+                "absenceReportedMinutesHT",
+                "absenceReportedMinutesVT",
+                "absencePartialUnreportedMinutesHT",
+                "absencePartialUnreportedMinutesVT",
+                "absencePartialReportedMinutesHT",
+                "absencePartialReportedMinutesVT",
             ]
         )
         exclude_none = current_exclude_none()
@@ -612,6 +702,26 @@ class StudentPlacementSearchNotEqualsTypedDict(TypedDict):
     r"""The year the placement was archived for the student, in the format YYYY_YYYY where the first year is the autumn and the second year is the spring."""
     archived_at: NotRequired[Nullable[datetime]]
     r"""The timestamp the placement was archived for the student"""
+    attendance_minutes_ht: NotRequired[Nullable[int]]
+    r"""Minutes of presence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+    attendance_minutes_vt: NotRequired[Nullable[int]]
+    r"""Minutes of presence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+    absence_unreported_minutes_ht: NotRequired[Nullable[int]]
+    r"""Minutes of unreported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+    absence_unreported_minutes_vt: NotRequired[Nullable[int]]
+    r"""Minutes of unreported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+    absence_reported_minutes_ht: NotRequired[Nullable[int]]
+    r"""Minutes of reported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+    absence_reported_minutes_vt: NotRequired[Nullable[int]]
+    r"""Minutes of reported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+    absence_partial_unreported_minutes_ht: NotRequired[Nullable[int]]
+    r"""Minutes of partial unreported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+    absence_partial_unreported_minutes_vt: NotRequired[Nullable[int]]
+    r"""Minutes of partial unreported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+    absence_partial_reported_minutes_ht: NotRequired[Nullable[int]]
+    r"""Minutes of partial reported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+    absence_partial_reported_minutes_vt: NotRequired[Nullable[int]]
+    r"""Minutes of partial reported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
 
 
 class StudentPlacementSearchNotEquals(BaseModel):
@@ -712,6 +822,56 @@ class StudentPlacementSearchNotEquals(BaseModel):
     ] = UNSET
     r"""The timestamp the placement was archived for the student"""
 
+    attendance_minutes_ht: Annotated[
+        OptionalNullable[int], pydantic.Field(alias="attendanceMinutesHT")
+    ] = UNSET
+    r"""Minutes of presence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+
+    attendance_minutes_vt: Annotated[
+        OptionalNullable[int], pydantic.Field(alias="attendanceMinutesVT")
+    ] = UNSET
+    r"""Minutes of presence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+
+    absence_unreported_minutes_ht: Annotated[
+        OptionalNullable[int], pydantic.Field(alias="absenceUnreportedMinutesHT")
+    ] = UNSET
+    r"""Minutes of unreported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+
+    absence_unreported_minutes_vt: Annotated[
+        OptionalNullable[int], pydantic.Field(alias="absenceUnreportedMinutesVT")
+    ] = UNSET
+    r"""Minutes of unreported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+
+    absence_reported_minutes_ht: Annotated[
+        OptionalNullable[int], pydantic.Field(alias="absenceReportedMinutesHT")
+    ] = UNSET
+    r"""Minutes of reported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+
+    absence_reported_minutes_vt: Annotated[
+        OptionalNullable[int], pydantic.Field(alias="absenceReportedMinutesVT")
+    ] = UNSET
+    r"""Minutes of reported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+
+    absence_partial_unreported_minutes_ht: Annotated[
+        OptionalNullable[int], pydantic.Field(alias="absencePartialUnreportedMinutesHT")
+    ] = UNSET
+    r"""Minutes of partial unreported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+
+    absence_partial_unreported_minutes_vt: Annotated[
+        OptionalNullable[int], pydantic.Field(alias="absencePartialUnreportedMinutesVT")
+    ] = UNSET
+    r"""Minutes of partial unreported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+
+    absence_partial_reported_minutes_ht: Annotated[
+        OptionalNullable[int], pydantic.Field(alias="absencePartialReportedMinutesHT")
+    ] = UNSET
+    r"""Minutes of partial reported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+
+    absence_partial_reported_minutes_vt: Annotated[
+        OptionalNullable[int], pydantic.Field(alias="absencePartialReportedMinutesVT")
+    ] = UNSET
+    r"""Minutes of partial reported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
@@ -739,6 +899,16 @@ class StudentPlacementSearchNotEquals(BaseModel):
                 "endDate",
                 "archiveYear",
                 "archivedAt",
+                "attendanceMinutesHT",
+                "attendanceMinutesVT",
+                "absenceUnreportedMinutesHT",
+                "absenceUnreportedMinutesVT",
+                "absenceReportedMinutesHT",
+                "absenceReportedMinutesVT",
+                "absencePartialUnreportedMinutesHT",
+                "absencePartialUnreportedMinutesVT",
+                "absencePartialReportedMinutesHT",
+                "absencePartialReportedMinutesVT",
             ]
         )
         nullable_fields = set(
@@ -763,6 +933,16 @@ class StudentPlacementSearchNotEquals(BaseModel):
                 "endDate",
                 "archiveYear",
                 "archivedAt",
+                "attendanceMinutesHT",
+                "attendanceMinutesVT",
+                "absenceUnreportedMinutesHT",
+                "absenceUnreportedMinutesVT",
+                "absenceReportedMinutesHT",
+                "absenceReportedMinutesVT",
+                "absencePartialUnreportedMinutesHT",
+                "absencePartialUnreportedMinutesVT",
+                "absencePartialReportedMinutesHT",
+                "absencePartialReportedMinutesVT",
             ]
         )
         exclude_none = current_exclude_none()
@@ -869,6 +1049,26 @@ class StudentPlacementSearchGreaterThanTypedDict(TypedDict):
     r"""The end date of the placement"""
     archived_at: NotRequired[Nullable[datetime]]
     r"""The timestamp the placement was archived for the student"""
+    attendance_minutes_ht: NotRequired[Nullable[int]]
+    r"""Minutes of presence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+    attendance_minutes_vt: NotRequired[Nullable[int]]
+    r"""Minutes of presence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+    absence_unreported_minutes_ht: NotRequired[Nullable[int]]
+    r"""Minutes of unreported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+    absence_unreported_minutes_vt: NotRequired[Nullable[int]]
+    r"""Minutes of unreported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+    absence_reported_minutes_ht: NotRequired[Nullable[int]]
+    r"""Minutes of reported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+    absence_reported_minutes_vt: NotRequired[Nullable[int]]
+    r"""Minutes of reported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+    absence_partial_unreported_minutes_ht: NotRequired[Nullable[int]]
+    r"""Minutes of partial unreported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+    absence_partial_unreported_minutes_vt: NotRequired[Nullable[int]]
+    r"""Minutes of partial unreported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+    absence_partial_reported_minutes_ht: NotRequired[Nullable[int]]
+    r"""Minutes of partial reported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+    absence_partial_reported_minutes_vt: NotRequired[Nullable[int]]
+    r"""Minutes of partial reported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
 
 
 class StudentPlacementSearchGreaterThan(BaseModel):
@@ -898,6 +1098,56 @@ class StudentPlacementSearchGreaterThan(BaseModel):
     ] = UNSET
     r"""The timestamp the placement was archived for the student"""
 
+    attendance_minutes_ht: Annotated[
+        OptionalNullable[int], pydantic.Field(alias="attendanceMinutesHT")
+    ] = UNSET
+    r"""Minutes of presence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+
+    attendance_minutes_vt: Annotated[
+        OptionalNullable[int], pydantic.Field(alias="attendanceMinutesVT")
+    ] = UNSET
+    r"""Minutes of presence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+
+    absence_unreported_minutes_ht: Annotated[
+        OptionalNullable[int], pydantic.Field(alias="absenceUnreportedMinutesHT")
+    ] = UNSET
+    r"""Minutes of unreported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+
+    absence_unreported_minutes_vt: Annotated[
+        OptionalNullable[int], pydantic.Field(alias="absenceUnreportedMinutesVT")
+    ] = UNSET
+    r"""Minutes of unreported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+
+    absence_reported_minutes_ht: Annotated[
+        OptionalNullable[int], pydantic.Field(alias="absenceReportedMinutesHT")
+    ] = UNSET
+    r"""Minutes of reported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+
+    absence_reported_minutes_vt: Annotated[
+        OptionalNullable[int], pydantic.Field(alias="absenceReportedMinutesVT")
+    ] = UNSET
+    r"""Minutes of reported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+
+    absence_partial_unreported_minutes_ht: Annotated[
+        OptionalNullable[int], pydantic.Field(alias="absencePartialUnreportedMinutesHT")
+    ] = UNSET
+    r"""Minutes of partial unreported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+
+    absence_partial_unreported_minutes_vt: Annotated[
+        OptionalNullable[int], pydantic.Field(alias="absencePartialUnreportedMinutesVT")
+    ] = UNSET
+    r"""Minutes of partial unreported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+
+    absence_partial_reported_minutes_ht: Annotated[
+        OptionalNullable[int], pydantic.Field(alias="absencePartialReportedMinutesHT")
+    ] = UNSET
+    r"""Minutes of partial reported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+
+    absence_partial_reported_minutes_vt: Annotated[
+        OptionalNullable[int], pydantic.Field(alias="absencePartialReportedMinutesVT")
+    ] = UNSET
+    r"""Minutes of partial reported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
@@ -911,6 +1161,16 @@ class StudentPlacementSearchGreaterThan(BaseModel):
                 "startDate",
                 "endDate",
                 "archivedAt",
+                "attendanceMinutesHT",
+                "attendanceMinutesVT",
+                "absenceUnreportedMinutesHT",
+                "absenceUnreportedMinutesVT",
+                "absenceReportedMinutesHT",
+                "absenceReportedMinutesVT",
+                "absencePartialUnreportedMinutesHT",
+                "absencePartialUnreportedMinutesVT",
+                "absencePartialReportedMinutesHT",
+                "absencePartialReportedMinutesVT",
             ]
         )
         nullable_fields = set(
@@ -921,6 +1181,16 @@ class StudentPlacementSearchGreaterThan(BaseModel):
                 "startDate",
                 "endDate",
                 "archivedAt",
+                "attendanceMinutesHT",
+                "attendanceMinutesVT",
+                "absenceUnreportedMinutesHT",
+                "absenceUnreportedMinutesVT",
+                "absenceReportedMinutesHT",
+                "absenceReportedMinutesVT",
+                "absencePartialUnreportedMinutesHT",
+                "absencePartialUnreportedMinutesVT",
+                "absencePartialReportedMinutesHT",
+                "absencePartialReportedMinutesVT",
             ]
         )
         exclude_none = current_exclude_none()
@@ -1027,6 +1297,26 @@ class StudentPlacementSearchSmallerThanTypedDict(TypedDict):
     r"""The end date of the placement"""
     archived_at: NotRequired[Nullable[datetime]]
     r"""The timestamp the placement was archived for the student"""
+    attendance_minutes_ht: NotRequired[Nullable[int]]
+    r"""Minutes of presence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+    attendance_minutes_vt: NotRequired[Nullable[int]]
+    r"""Minutes of presence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+    absence_unreported_minutes_ht: NotRequired[Nullable[int]]
+    r"""Minutes of unreported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+    absence_unreported_minutes_vt: NotRequired[Nullable[int]]
+    r"""Minutes of unreported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+    absence_reported_minutes_ht: NotRequired[Nullable[int]]
+    r"""Minutes of reported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+    absence_reported_minutes_vt: NotRequired[Nullable[int]]
+    r"""Minutes of reported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+    absence_partial_unreported_minutes_ht: NotRequired[Nullable[int]]
+    r"""Minutes of partial unreported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+    absence_partial_unreported_minutes_vt: NotRequired[Nullable[int]]
+    r"""Minutes of partial unreported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+    absence_partial_reported_minutes_ht: NotRequired[Nullable[int]]
+    r"""Minutes of partial reported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+    absence_partial_reported_minutes_vt: NotRequired[Nullable[int]]
+    r"""Minutes of partial reported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
 
 
 class StudentPlacementSearchSmallerThan(BaseModel):
@@ -1056,6 +1346,56 @@ class StudentPlacementSearchSmallerThan(BaseModel):
     ] = UNSET
     r"""The timestamp the placement was archived for the student"""
 
+    attendance_minutes_ht: Annotated[
+        OptionalNullable[int], pydantic.Field(alias="attendanceMinutesHT")
+    ] = UNSET
+    r"""Minutes of presence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+
+    attendance_minutes_vt: Annotated[
+        OptionalNullable[int], pydantic.Field(alias="attendanceMinutesVT")
+    ] = UNSET
+    r"""Minutes of presence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+
+    absence_unreported_minutes_ht: Annotated[
+        OptionalNullable[int], pydantic.Field(alias="absenceUnreportedMinutesHT")
+    ] = UNSET
+    r"""Minutes of unreported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+
+    absence_unreported_minutes_vt: Annotated[
+        OptionalNullable[int], pydantic.Field(alias="absenceUnreportedMinutesVT")
+    ] = UNSET
+    r"""Minutes of unreported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+
+    absence_reported_minutes_ht: Annotated[
+        OptionalNullable[int], pydantic.Field(alias="absenceReportedMinutesHT")
+    ] = UNSET
+    r"""Minutes of reported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+
+    absence_reported_minutes_vt: Annotated[
+        OptionalNullable[int], pydantic.Field(alias="absenceReportedMinutesVT")
+    ] = UNSET
+    r"""Minutes of reported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+
+    absence_partial_unreported_minutes_ht: Annotated[
+        OptionalNullable[int], pydantic.Field(alias="absencePartialUnreportedMinutesHT")
+    ] = UNSET
+    r"""Minutes of partial unreported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+
+    absence_partial_unreported_minutes_vt: Annotated[
+        OptionalNullable[int], pydantic.Field(alias="absencePartialUnreportedMinutesVT")
+    ] = UNSET
+    r"""Minutes of partial unreported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+
+    absence_partial_reported_minutes_ht: Annotated[
+        OptionalNullable[int], pydantic.Field(alias="absencePartialReportedMinutesHT")
+    ] = UNSET
+    r"""Minutes of partial reported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+
+    absence_partial_reported_minutes_vt: Annotated[
+        OptionalNullable[int], pydantic.Field(alias="absencePartialReportedMinutesVT")
+    ] = UNSET
+    r"""Minutes of partial reported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
@@ -1069,6 +1409,16 @@ class StudentPlacementSearchSmallerThan(BaseModel):
                 "startDate",
                 "endDate",
                 "archivedAt",
+                "attendanceMinutesHT",
+                "attendanceMinutesVT",
+                "absenceUnreportedMinutesHT",
+                "absenceUnreportedMinutesVT",
+                "absenceReportedMinutesHT",
+                "absenceReportedMinutesVT",
+                "absencePartialUnreportedMinutesHT",
+                "absencePartialUnreportedMinutesVT",
+                "absencePartialReportedMinutesHT",
+                "absencePartialReportedMinutesVT",
             ]
         )
         nullable_fields = set(
@@ -1079,6 +1429,16 @@ class StudentPlacementSearchSmallerThan(BaseModel):
                 "startDate",
                 "endDate",
                 "archivedAt",
+                "attendanceMinutesHT",
+                "attendanceMinutesVT",
+                "absenceUnreportedMinutesHT",
+                "absenceUnreportedMinutesVT",
+                "absenceReportedMinutesHT",
+                "absenceReportedMinutesVT",
+                "absencePartialUnreportedMinutesHT",
+                "absencePartialUnreportedMinutesVT",
+                "absencePartialReportedMinutesHT",
+                "absencePartialReportedMinutesVT",
             ]
         )
         exclude_none = current_exclude_none()
@@ -1187,6 +1547,26 @@ class StudentPlacementSearchGreaterOrEqualTypedDict(TypedDict):
     r"""The end date of the placement"""
     archived_at: NotRequired[Nullable[datetime]]
     r"""The timestamp the placement was archived for the student"""
+    attendance_minutes_ht: NotRequired[Nullable[int]]
+    r"""Minutes of presence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+    attendance_minutes_vt: NotRequired[Nullable[int]]
+    r"""Minutes of presence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+    absence_unreported_minutes_ht: NotRequired[Nullable[int]]
+    r"""Minutes of unreported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+    absence_unreported_minutes_vt: NotRequired[Nullable[int]]
+    r"""Minutes of unreported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+    absence_reported_minutes_ht: NotRequired[Nullable[int]]
+    r"""Minutes of reported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+    absence_reported_minutes_vt: NotRequired[Nullable[int]]
+    r"""Minutes of reported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+    absence_partial_unreported_minutes_ht: NotRequired[Nullable[int]]
+    r"""Minutes of partial unreported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+    absence_partial_unreported_minutes_vt: NotRequired[Nullable[int]]
+    r"""Minutes of partial unreported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+    absence_partial_reported_minutes_ht: NotRequired[Nullable[int]]
+    r"""Minutes of partial reported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+    absence_partial_reported_minutes_vt: NotRequired[Nullable[int]]
+    r"""Minutes of partial reported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
 
 
 class StudentPlacementSearchGreaterOrEqual(BaseModel):
@@ -1216,6 +1596,56 @@ class StudentPlacementSearchGreaterOrEqual(BaseModel):
     ] = UNSET
     r"""The timestamp the placement was archived for the student"""
 
+    attendance_minutes_ht: Annotated[
+        OptionalNullable[int], pydantic.Field(alias="attendanceMinutesHT")
+    ] = UNSET
+    r"""Minutes of presence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+
+    attendance_minutes_vt: Annotated[
+        OptionalNullable[int], pydantic.Field(alias="attendanceMinutesVT")
+    ] = UNSET
+    r"""Minutes of presence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+
+    absence_unreported_minutes_ht: Annotated[
+        OptionalNullable[int], pydantic.Field(alias="absenceUnreportedMinutesHT")
+    ] = UNSET
+    r"""Minutes of unreported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+
+    absence_unreported_minutes_vt: Annotated[
+        OptionalNullable[int], pydantic.Field(alias="absenceUnreportedMinutesVT")
+    ] = UNSET
+    r"""Minutes of unreported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+
+    absence_reported_minutes_ht: Annotated[
+        OptionalNullable[int], pydantic.Field(alias="absenceReportedMinutesHT")
+    ] = UNSET
+    r"""Minutes of reported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+
+    absence_reported_minutes_vt: Annotated[
+        OptionalNullable[int], pydantic.Field(alias="absenceReportedMinutesVT")
+    ] = UNSET
+    r"""Minutes of reported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+
+    absence_partial_unreported_minutes_ht: Annotated[
+        OptionalNullable[int], pydantic.Field(alias="absencePartialUnreportedMinutesHT")
+    ] = UNSET
+    r"""Minutes of partial unreported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+
+    absence_partial_unreported_minutes_vt: Annotated[
+        OptionalNullable[int], pydantic.Field(alias="absencePartialUnreportedMinutesVT")
+    ] = UNSET
+    r"""Minutes of partial unreported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+
+    absence_partial_reported_minutes_ht: Annotated[
+        OptionalNullable[int], pydantic.Field(alias="absencePartialReportedMinutesHT")
+    ] = UNSET
+    r"""Minutes of partial reported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+
+    absence_partial_reported_minutes_vt: Annotated[
+        OptionalNullable[int], pydantic.Field(alias="absencePartialReportedMinutesVT")
+    ] = UNSET
+    r"""Minutes of partial reported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
@@ -1229,6 +1659,16 @@ class StudentPlacementSearchGreaterOrEqual(BaseModel):
                 "startDate",
                 "endDate",
                 "archivedAt",
+                "attendanceMinutesHT",
+                "attendanceMinutesVT",
+                "absenceUnreportedMinutesHT",
+                "absenceUnreportedMinutesVT",
+                "absenceReportedMinutesHT",
+                "absenceReportedMinutesVT",
+                "absencePartialUnreportedMinutesHT",
+                "absencePartialUnreportedMinutesVT",
+                "absencePartialReportedMinutesHT",
+                "absencePartialReportedMinutesVT",
             ]
         )
         nullable_fields = set(
@@ -1239,6 +1679,16 @@ class StudentPlacementSearchGreaterOrEqual(BaseModel):
                 "startDate",
                 "endDate",
                 "archivedAt",
+                "attendanceMinutesHT",
+                "attendanceMinutesVT",
+                "absenceUnreportedMinutesHT",
+                "absenceUnreportedMinutesVT",
+                "absenceReportedMinutesHT",
+                "absenceReportedMinutesVT",
+                "absencePartialUnreportedMinutesHT",
+                "absencePartialUnreportedMinutesVT",
+                "absencePartialReportedMinutesHT",
+                "absencePartialReportedMinutesVT",
             ]
         )
         exclude_none = current_exclude_none()
@@ -1347,6 +1797,26 @@ class StudentPlacementSearchSmallerOrEqualTypedDict(TypedDict):
     r"""The end date of the placement"""
     archived_at: NotRequired[Nullable[datetime]]
     r"""The timestamp the placement was archived for the student"""
+    attendance_minutes_ht: NotRequired[Nullable[int]]
+    r"""Minutes of presence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+    attendance_minutes_vt: NotRequired[Nullable[int]]
+    r"""Minutes of presence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+    absence_unreported_minutes_ht: NotRequired[Nullable[int]]
+    r"""Minutes of unreported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+    absence_unreported_minutes_vt: NotRequired[Nullable[int]]
+    r"""Minutes of unreported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+    absence_reported_minutes_ht: NotRequired[Nullable[int]]
+    r"""Minutes of reported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+    absence_reported_minutes_vt: NotRequired[Nullable[int]]
+    r"""Minutes of reported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+    absence_partial_unreported_minutes_ht: NotRequired[Nullable[int]]
+    r"""Minutes of partial unreported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+    absence_partial_unreported_minutes_vt: NotRequired[Nullable[int]]
+    r"""Minutes of partial unreported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+    absence_partial_reported_minutes_ht: NotRequired[Nullable[int]]
+    r"""Minutes of partial reported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+    absence_partial_reported_minutes_vt: NotRequired[Nullable[int]]
+    r"""Minutes of partial reported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
 
 
 class StudentPlacementSearchSmallerOrEqual(BaseModel):
@@ -1376,6 +1846,56 @@ class StudentPlacementSearchSmallerOrEqual(BaseModel):
     ] = UNSET
     r"""The timestamp the placement was archived for the student"""
 
+    attendance_minutes_ht: Annotated[
+        OptionalNullable[int], pydantic.Field(alias="attendanceMinutesHT")
+    ] = UNSET
+    r"""Minutes of presence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+
+    attendance_minutes_vt: Annotated[
+        OptionalNullable[int], pydantic.Field(alias="attendanceMinutesVT")
+    ] = UNSET
+    r"""Minutes of presence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+
+    absence_unreported_minutes_ht: Annotated[
+        OptionalNullable[int], pydantic.Field(alias="absenceUnreportedMinutesHT")
+    ] = UNSET
+    r"""Minutes of unreported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+
+    absence_unreported_minutes_vt: Annotated[
+        OptionalNullable[int], pydantic.Field(alias="absenceUnreportedMinutesVT")
+    ] = UNSET
+    r"""Minutes of unreported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+
+    absence_reported_minutes_ht: Annotated[
+        OptionalNullable[int], pydantic.Field(alias="absenceReportedMinutesHT")
+    ] = UNSET
+    r"""Minutes of reported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+
+    absence_reported_minutes_vt: Annotated[
+        OptionalNullable[int], pydantic.Field(alias="absenceReportedMinutesVT")
+    ] = UNSET
+    r"""Minutes of reported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+
+    absence_partial_unreported_minutes_ht: Annotated[
+        OptionalNullable[int], pydantic.Field(alias="absencePartialUnreportedMinutesHT")
+    ] = UNSET
+    r"""Minutes of partial unreported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+
+    absence_partial_unreported_minutes_vt: Annotated[
+        OptionalNullable[int], pydantic.Field(alias="absencePartialUnreportedMinutesVT")
+    ] = UNSET
+    r"""Minutes of partial unreported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+
+    absence_partial_reported_minutes_ht: Annotated[
+        OptionalNullable[int], pydantic.Field(alias="absencePartialReportedMinutesHT")
+    ] = UNSET
+    r"""Minutes of partial reported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+
+    absence_partial_reported_minutes_vt: Annotated[
+        OptionalNullable[int], pydantic.Field(alias="absencePartialReportedMinutesVT")
+    ] = UNSET
+    r"""Minutes of partial reported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
@@ -1389,6 +1909,16 @@ class StudentPlacementSearchSmallerOrEqual(BaseModel):
                 "startDate",
                 "endDate",
                 "archivedAt",
+                "attendanceMinutesHT",
+                "attendanceMinutesVT",
+                "absenceUnreportedMinutesHT",
+                "absenceUnreportedMinutesVT",
+                "absenceReportedMinutesHT",
+                "absenceReportedMinutesVT",
+                "absencePartialUnreportedMinutesHT",
+                "absencePartialUnreportedMinutesVT",
+                "absencePartialReportedMinutesHT",
+                "absencePartialReportedMinutesVT",
             ]
         )
         nullable_fields = set(
@@ -1399,6 +1929,16 @@ class StudentPlacementSearchSmallerOrEqual(BaseModel):
                 "startDate",
                 "endDate",
                 "archivedAt",
+                "attendanceMinutesHT",
+                "attendanceMinutesVT",
+                "absenceUnreportedMinutesHT",
+                "absenceUnreportedMinutesVT",
+                "absenceReportedMinutesHT",
+                "absenceReportedMinutesVT",
+                "absencePartialUnreportedMinutesHT",
+                "absencePartialUnreportedMinutesVT",
+                "absencePartialReportedMinutesHT",
+                "absencePartialReportedMinutesVT",
             ]
         )
         exclude_none = current_exclude_none()
@@ -1552,6 +2092,26 @@ class StudentPlacementSearchContainsTypedDict(TypedDict):
     r"""The end date of the placement"""
     archive_year: NotRequired[List[str]]
     r"""The year the placement was archived for the student, in the format YYYY_YYYY where the first year is the autumn and the second year is the spring."""
+    attendance_minutes_ht: NotRequired[List[int]]
+    r"""Minutes of presence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+    attendance_minutes_vt: NotRequired[List[int]]
+    r"""Minutes of presence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+    absence_unreported_minutes_ht: NotRequired[List[int]]
+    r"""Minutes of unreported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+    absence_unreported_minutes_vt: NotRequired[List[int]]
+    r"""Minutes of unreported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+    absence_reported_minutes_ht: NotRequired[List[int]]
+    r"""Minutes of reported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+    absence_reported_minutes_vt: NotRequired[List[int]]
+    r"""Minutes of reported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+    absence_partial_unreported_minutes_ht: NotRequired[List[int]]
+    r"""Minutes of partial unreported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+    absence_partial_unreported_minutes_vt: NotRequired[List[int]]
+    r"""Minutes of partial unreported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+    absence_partial_reported_minutes_ht: NotRequired[List[int]]
+    r"""Minutes of partial reported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+    absence_partial_reported_minutes_vt: NotRequired[List[int]]
+    r"""Minutes of partial reported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
 
 
 class StudentPlacementSearchContains(BaseModel):
@@ -1641,6 +2201,56 @@ class StudentPlacementSearchContains(BaseModel):
     ] = None
     r"""The year the placement was archived for the student, in the format YYYY_YYYY where the first year is the autumn and the second year is the spring."""
 
+    attendance_minutes_ht: Annotated[
+        Optional[List[int]], pydantic.Field(alias="attendanceMinutesHT")
+    ] = None
+    r"""Minutes of presence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+
+    attendance_minutes_vt: Annotated[
+        Optional[List[int]], pydantic.Field(alias="attendanceMinutesVT")
+    ] = None
+    r"""Minutes of presence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+
+    absence_unreported_minutes_ht: Annotated[
+        Optional[List[int]], pydantic.Field(alias="absenceUnreportedMinutesHT")
+    ] = None
+    r"""Minutes of unreported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+
+    absence_unreported_minutes_vt: Annotated[
+        Optional[List[int]], pydantic.Field(alias="absenceUnreportedMinutesVT")
+    ] = None
+    r"""Minutes of unreported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+
+    absence_reported_minutes_ht: Annotated[
+        Optional[List[int]], pydantic.Field(alias="absenceReportedMinutesHT")
+    ] = None
+    r"""Minutes of reported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+
+    absence_reported_minutes_vt: Annotated[
+        Optional[List[int]], pydantic.Field(alias="absenceReportedMinutesVT")
+    ] = None
+    r"""Minutes of reported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+
+    absence_partial_unreported_minutes_ht: Annotated[
+        Optional[List[int]], pydantic.Field(alias="absencePartialUnreportedMinutesHT")
+    ] = None
+    r"""Minutes of partial unreported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+
+    absence_partial_unreported_minutes_vt: Annotated[
+        Optional[List[int]], pydantic.Field(alias="absencePartialUnreportedMinutesVT")
+    ] = None
+    r"""Minutes of partial unreported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+
+    absence_partial_reported_minutes_ht: Annotated[
+        Optional[List[int]], pydantic.Field(alias="absencePartialReportedMinutesHT")
+    ] = None
+    r"""Minutes of partial reported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+
+    absence_partial_reported_minutes_vt: Annotated[
+        Optional[List[int]], pydantic.Field(alias="absencePartialReportedMinutesVT")
+    ] = None
+    r"""Minutes of partial reported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
@@ -1667,6 +2277,16 @@ class StudentPlacementSearchContains(BaseModel):
                 "startDate",
                 "endDate",
                 "archiveYear",
+                "attendanceMinutesHT",
+                "attendanceMinutesVT",
+                "absenceUnreportedMinutesHT",
+                "absenceUnreportedMinutesVT",
+                "absenceReportedMinutesHT",
+                "absenceReportedMinutesVT",
+                "absencePartialUnreportedMinutesHT",
+                "absencePartialUnreportedMinutesVT",
+                "absencePartialReportedMinutesHT",
+                "absencePartialReportedMinutesVT",
             ]
         )
         nullable_fields = set(["meta", "external"])
@@ -1821,6 +2441,26 @@ class StudentPlacementSearchNotContainsTypedDict(TypedDict):
     r"""The end date of the placement"""
     archive_year: NotRequired[List[str]]
     r"""The year the placement was archived for the student, in the format YYYY_YYYY where the first year is the autumn and the second year is the spring."""
+    attendance_minutes_ht: NotRequired[List[int]]
+    r"""Minutes of presence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+    attendance_minutes_vt: NotRequired[List[int]]
+    r"""Minutes of presence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+    absence_unreported_minutes_ht: NotRequired[List[int]]
+    r"""Minutes of unreported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+    absence_unreported_minutes_vt: NotRequired[List[int]]
+    r"""Minutes of unreported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+    absence_reported_minutes_ht: NotRequired[List[int]]
+    r"""Minutes of reported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+    absence_reported_minutes_vt: NotRequired[List[int]]
+    r"""Minutes of reported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+    absence_partial_unreported_minutes_ht: NotRequired[List[int]]
+    r"""Minutes of partial unreported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+    absence_partial_unreported_minutes_vt: NotRequired[List[int]]
+    r"""Minutes of partial unreported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+    absence_partial_reported_minutes_ht: NotRequired[List[int]]
+    r"""Minutes of partial reported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+    absence_partial_reported_minutes_vt: NotRequired[List[int]]
+    r"""Minutes of partial reported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
 
 
 class StudentPlacementSearchNotContains(BaseModel):
@@ -1910,6 +2550,56 @@ class StudentPlacementSearchNotContains(BaseModel):
     ] = None
     r"""The year the placement was archived for the student, in the format YYYY_YYYY where the first year is the autumn and the second year is the spring."""
 
+    attendance_minutes_ht: Annotated[
+        Optional[List[int]], pydantic.Field(alias="attendanceMinutesHT")
+    ] = None
+    r"""Minutes of presence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+
+    attendance_minutes_vt: Annotated[
+        Optional[List[int]], pydantic.Field(alias="attendanceMinutesVT")
+    ] = None
+    r"""Minutes of presence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+
+    absence_unreported_minutes_ht: Annotated[
+        Optional[List[int]], pydantic.Field(alias="absenceUnreportedMinutesHT")
+    ] = None
+    r"""Minutes of unreported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+
+    absence_unreported_minutes_vt: Annotated[
+        Optional[List[int]], pydantic.Field(alias="absenceUnreportedMinutesVT")
+    ] = None
+    r"""Minutes of unreported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+
+    absence_reported_minutes_ht: Annotated[
+        Optional[List[int]], pydantic.Field(alias="absenceReportedMinutesHT")
+    ] = None
+    r"""Minutes of reported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+
+    absence_reported_minutes_vt: Annotated[
+        Optional[List[int]], pydantic.Field(alias="absenceReportedMinutesVT")
+    ] = None
+    r"""Minutes of reported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+
+    absence_partial_unreported_minutes_ht: Annotated[
+        Optional[List[int]], pydantic.Field(alias="absencePartialUnreportedMinutesHT")
+    ] = None
+    r"""Minutes of partial unreported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+
+    absence_partial_unreported_minutes_vt: Annotated[
+        Optional[List[int]], pydantic.Field(alias="absencePartialUnreportedMinutesVT")
+    ] = None
+    r"""Minutes of partial unreported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+
+    absence_partial_reported_minutes_ht: Annotated[
+        Optional[List[int]], pydantic.Field(alias="absencePartialReportedMinutesHT")
+    ] = None
+    r"""Minutes of partial reported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+
+    absence_partial_reported_minutes_vt: Annotated[
+        Optional[List[int]], pydantic.Field(alias="absencePartialReportedMinutesVT")
+    ] = None
+    r"""Minutes of partial reported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
@@ -1936,6 +2626,16 @@ class StudentPlacementSearchNotContains(BaseModel):
                 "startDate",
                 "endDate",
                 "archiveYear",
+                "attendanceMinutesHT",
+                "attendanceMinutesVT",
+                "absenceUnreportedMinutesHT",
+                "absenceUnreportedMinutesVT",
+                "absenceReportedMinutesHT",
+                "absenceReportedMinutesVT",
+                "absencePartialUnreportedMinutesHT",
+                "absencePartialUnreportedMinutesVT",
+                "absencePartialReportedMinutesHT",
+                "absencePartialReportedMinutesVT",
             ]
         )
         nullable_fields = set(["meta", "external"])
@@ -2421,6 +3121,26 @@ class StudentPlacementSearchNullTypedDict(TypedDict):
     r"""The year the placement was archived for the student, in the format YYYY_YYYY where the first year is the autumn and the second year is the spring."""
     archived_at: NotRequired[Nullable[bool]]
     r"""The timestamp the placement was archived for the student"""
+    attendance_minutes_ht: NotRequired[Nullable[bool]]
+    r"""Minutes of presence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+    attendance_minutes_vt: NotRequired[Nullable[bool]]
+    r"""Minutes of presence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+    absence_unreported_minutes_ht: NotRequired[Nullable[bool]]
+    r"""Minutes of unreported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+    absence_unreported_minutes_vt: NotRequired[Nullable[bool]]
+    r"""Minutes of unreported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+    absence_reported_minutes_ht: NotRequired[Nullable[bool]]
+    r"""Minutes of reported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+    absence_reported_minutes_vt: NotRequired[Nullable[bool]]
+    r"""Minutes of reported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+    absence_partial_unreported_minutes_ht: NotRequired[Nullable[bool]]
+    r"""Minutes of partial unreported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+    absence_partial_unreported_minutes_vt: NotRequired[Nullable[bool]]
+    r"""Minutes of partial unreported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+    absence_partial_reported_minutes_ht: NotRequired[Nullable[bool]]
+    r"""Minutes of partial reported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+    absence_partial_reported_minutes_vt: NotRequired[Nullable[bool]]
+    r"""Minutes of partial reported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
 
 
 class StudentPlacementSearchNull(BaseModel):
@@ -2475,6 +3195,58 @@ class StudentPlacementSearchNull(BaseModel):
     ] = UNSET
     r"""The timestamp the placement was archived for the student"""
 
+    attendance_minutes_ht: Annotated[
+        OptionalNullable[bool], pydantic.Field(alias="attendanceMinutesHT")
+    ] = UNSET
+    r"""Minutes of presence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+
+    attendance_minutes_vt: Annotated[
+        OptionalNullable[bool], pydantic.Field(alias="attendanceMinutesVT")
+    ] = UNSET
+    r"""Minutes of presence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+
+    absence_unreported_minutes_ht: Annotated[
+        OptionalNullable[bool], pydantic.Field(alias="absenceUnreportedMinutesHT")
+    ] = UNSET
+    r"""Minutes of unreported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+
+    absence_unreported_minutes_vt: Annotated[
+        OptionalNullable[bool], pydantic.Field(alias="absenceUnreportedMinutesVT")
+    ] = UNSET
+    r"""Minutes of unreported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+
+    absence_reported_minutes_ht: Annotated[
+        OptionalNullable[bool], pydantic.Field(alias="absenceReportedMinutesHT")
+    ] = UNSET
+    r"""Minutes of reported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+
+    absence_reported_minutes_vt: Annotated[
+        OptionalNullable[bool], pydantic.Field(alias="absenceReportedMinutesVT")
+    ] = UNSET
+    r"""Minutes of reported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+
+    absence_partial_unreported_minutes_ht: Annotated[
+        OptionalNullable[bool],
+        pydantic.Field(alias="absencePartialUnreportedMinutesHT"),
+    ] = UNSET
+    r"""Minutes of partial unreported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+
+    absence_partial_unreported_minutes_vt: Annotated[
+        OptionalNullable[bool],
+        pydantic.Field(alias="absencePartialUnreportedMinutesVT"),
+    ] = UNSET
+    r"""Minutes of partial unreported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+
+    absence_partial_reported_minutes_ht: Annotated[
+        OptionalNullable[bool], pydantic.Field(alias="absencePartialReportedMinutesHT")
+    ] = UNSET
+    r"""Minutes of partial reported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+
+    absence_partial_reported_minutes_vt: Annotated[
+        OptionalNullable[bool], pydantic.Field(alias="absencePartialReportedMinutesVT")
+    ] = UNSET
+    r"""Minutes of partial reported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
@@ -2493,6 +3265,16 @@ class StudentPlacementSearchNull(BaseModel):
                 "endDate",
                 "archiveYear",
                 "archivedAt",
+                "attendanceMinutesHT",
+                "attendanceMinutesVT",
+                "absenceUnreportedMinutesHT",
+                "absenceUnreportedMinutesVT",
+                "absenceReportedMinutesHT",
+                "absenceReportedMinutesVT",
+                "absencePartialUnreportedMinutesHT",
+                "absencePartialUnreportedMinutesVT",
+                "absencePartialReportedMinutesHT",
+                "absencePartialReportedMinutesVT",
             ]
         )
         nullable_fields = set(
@@ -2508,6 +3290,16 @@ class StudentPlacementSearchNull(BaseModel):
                 "endDate",
                 "archiveYear",
                 "archivedAt",
+                "attendanceMinutesHT",
+                "attendanceMinutesVT",
+                "absenceUnreportedMinutesHT",
+                "absenceUnreportedMinutesVT",
+                "absenceReportedMinutesHT",
+                "absenceReportedMinutesVT",
+                "absencePartialUnreportedMinutesHT",
+                "absencePartialUnreportedMinutesVT",
+                "absencePartialReportedMinutesHT",
+                "absencePartialReportedMinutesVT",
             ]
         )
         exclude_none = current_exclude_none()
@@ -2676,6 +3468,26 @@ class StudentPlacementSearchNotNullTypedDict(TypedDict):
     r"""The year the placement was archived for the student, in the format YYYY_YYYY where the first year is the autumn and the second year is the spring."""
     archived_at: NotRequired[Nullable[bool]]
     r"""The timestamp the placement was archived for the student"""
+    attendance_minutes_ht: NotRequired[Nullable[bool]]
+    r"""Minutes of presence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+    attendance_minutes_vt: NotRequired[Nullable[bool]]
+    r"""Minutes of presence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+    absence_unreported_minutes_ht: NotRequired[Nullable[bool]]
+    r"""Minutes of unreported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+    absence_unreported_minutes_vt: NotRequired[Nullable[bool]]
+    r"""Minutes of unreported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+    absence_reported_minutes_ht: NotRequired[Nullable[bool]]
+    r"""Minutes of reported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+    absence_reported_minutes_vt: NotRequired[Nullable[bool]]
+    r"""Minutes of reported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+    absence_partial_unreported_minutes_ht: NotRequired[Nullable[bool]]
+    r"""Minutes of partial unreported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+    absence_partial_unreported_minutes_vt: NotRequired[Nullable[bool]]
+    r"""Minutes of partial unreported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+    absence_partial_reported_minutes_ht: NotRequired[Nullable[bool]]
+    r"""Minutes of partial reported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+    absence_partial_reported_minutes_vt: NotRequired[Nullable[bool]]
+    r"""Minutes of partial reported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
 
 
 class StudentPlacementSearchNotNull(BaseModel):
@@ -2730,6 +3542,58 @@ class StudentPlacementSearchNotNull(BaseModel):
     ] = UNSET
     r"""The timestamp the placement was archived for the student"""
 
+    attendance_minutes_ht: Annotated[
+        OptionalNullable[bool], pydantic.Field(alias="attendanceMinutesHT")
+    ] = UNSET
+    r"""Minutes of presence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+
+    attendance_minutes_vt: Annotated[
+        OptionalNullable[bool], pydantic.Field(alias="attendanceMinutesVT")
+    ] = UNSET
+    r"""Minutes of presence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+
+    absence_unreported_minutes_ht: Annotated[
+        OptionalNullable[bool], pydantic.Field(alias="absenceUnreportedMinutesHT")
+    ] = UNSET
+    r"""Minutes of unreported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+
+    absence_unreported_minutes_vt: Annotated[
+        OptionalNullable[bool], pydantic.Field(alias="absenceUnreportedMinutesVT")
+    ] = UNSET
+    r"""Minutes of unreported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+
+    absence_reported_minutes_ht: Annotated[
+        OptionalNullable[bool], pydantic.Field(alias="absenceReportedMinutesHT")
+    ] = UNSET
+    r"""Minutes of reported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+
+    absence_reported_minutes_vt: Annotated[
+        OptionalNullable[bool], pydantic.Field(alias="absenceReportedMinutesVT")
+    ] = UNSET
+    r"""Minutes of reported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+
+    absence_partial_unreported_minutes_ht: Annotated[
+        OptionalNullable[bool],
+        pydantic.Field(alias="absencePartialUnreportedMinutesHT"),
+    ] = UNSET
+    r"""Minutes of partial unreported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+
+    absence_partial_unreported_minutes_vt: Annotated[
+        OptionalNullable[bool],
+        pydantic.Field(alias="absencePartialUnreportedMinutesVT"),
+    ] = UNSET
+    r"""Minutes of partial unreported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+
+    absence_partial_reported_minutes_ht: Annotated[
+        OptionalNullable[bool], pydantic.Field(alias="absencePartialReportedMinutesHT")
+    ] = UNSET
+    r"""Minutes of partial reported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."""
+
+    absence_partial_reported_minutes_vt: Annotated[
+        OptionalNullable[bool], pydantic.Field(alias="absencePartialReportedMinutesVT")
+    ] = UNSET
+    r"""Minutes of partial reported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."""
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
@@ -2748,6 +3612,16 @@ class StudentPlacementSearchNotNull(BaseModel):
                 "endDate",
                 "archiveYear",
                 "archivedAt",
+                "attendanceMinutesHT",
+                "attendanceMinutesVT",
+                "absenceUnreportedMinutesHT",
+                "absenceUnreportedMinutesVT",
+                "absenceReportedMinutesHT",
+                "absenceReportedMinutesVT",
+                "absencePartialUnreportedMinutesHT",
+                "absencePartialUnreportedMinutesVT",
+                "absencePartialReportedMinutesHT",
+                "absencePartialReportedMinutesVT",
             ]
         )
         nullable_fields = set(
@@ -2763,6 +3637,16 @@ class StudentPlacementSearchNotNull(BaseModel):
                 "endDate",
                 "archiveYear",
                 "archivedAt",
+                "attendanceMinutesHT",
+                "attendanceMinutesVT",
+                "absenceUnreportedMinutesHT",
+                "absenceUnreportedMinutesVT",
+                "absenceReportedMinutesHT",
+                "absenceReportedMinutesVT",
+                "absencePartialUnreportedMinutesHT",
+                "absencePartialUnreportedMinutesVT",
+                "absencePartialReportedMinutesHT",
+                "absencePartialReportedMinutesVT",
             ]
         )
         exclude_none = current_exclude_none()

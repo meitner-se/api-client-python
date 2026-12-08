@@ -6084,6 +6084,96 @@
             "format": "date-time",
             "description": "The timestamp the placement was archived for the student",
             "nullable": true
+          },
+          "attendanceMinutesHT": {
+            "type": "integer",
+            "examples": [
+              240,
+              null
+            ],
+            "description": "Minutes of presence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null.",
+            "nullable": true
+          },
+          "attendanceMinutesVT": {
+            "type": "integer",
+            "examples": [
+              240,
+              null
+            ],
+            "description": "Minutes of presence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes.",
+            "nullable": true
+          },
+          "absenceUnreportedMinutesHT": {
+            "type": "integer",
+            "examples": [
+              45,
+              null
+            ],
+            "description": "Minutes of unreported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null.",
+            "nullable": true
+          },
+          "absenceUnreportedMinutesVT": {
+            "type": "integer",
+            "examples": [
+              45,
+              null
+            ],
+            "description": "Minutes of unreported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes.",
+            "nullable": true
+          },
+          "absenceReportedMinutesHT": {
+            "type": "integer",
+            "examples": [
+              30,
+              null
+            ],
+            "description": "Minutes of reported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null.",
+            "nullable": true
+          },
+          "absenceReportedMinutesVT": {
+            "type": "integer",
+            "examples": [
+              30,
+              null
+            ],
+            "description": "Minutes of reported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes.",
+            "nullable": true
+          },
+          "absencePartialUnreportedMinutesHT": {
+            "type": "integer",
+            "examples": [
+              15,
+              null
+            ],
+            "description": "Minutes of partial unreported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null.",
+            "nullable": true
+          },
+          "absencePartialUnreportedMinutesVT": {
+            "type": "integer",
+            "examples": [
+              15,
+              null
+            ],
+            "description": "Minutes of partial unreported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes.",
+            "nullable": true
+          },
+          "absencePartialReportedMinutesHT": {
+            "type": "integer",
+            "examples": [
+              10,
+              null
+            ],
+            "description": "Minutes of partial reported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null.",
+            "nullable": true
+          },
+          "absencePartialReportedMinutesVT": {
+            "type": "integer",
+            "examples": [
+              10,
+              null
+            ],
+            "description": "Minutes of partial reported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes.",
+            "nullable": true
           }
         },
         "required": [
@@ -6093,7 +6183,7 @@
           "schoolType",
           "startDate"
         ],
-        "description": "StudentPlacement holds the placement information about a student in a specific school."
+        "description": "StudentPlacement holds the placement information about a student in a specific school.\n\nAttendance totals are split by term: HT is the autumn term (hösttermin) and VT is the spring term (vårtermin). They are recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. Create and PATCH ignore these fields. For placements archived before attendance was split by term, the VT totals also include HT minutes and the HT fields are null.\n"
       },
       "AuditEvent": {
         "type": "object",
@@ -14054,7 +14144,17 @@
                 "startDate": "2024-01-15",
                 "endDate": "2024-01-15",
                 "archiveYear": "example",
-                "archivedAt": "2024-01-15T10:30:00Z"
+                "archivedAt": "2024-01-15T10:30:00Z",
+                "attendanceMinutesHT": 42,
+                "attendanceMinutesVT": 42,
+                "absenceUnreportedMinutesHT": 42,
+                "absenceUnreportedMinutesVT": 42,
+                "absenceReportedMinutesHT": 42,
+                "absenceReportedMinutesVT": 42,
+                "absencePartialUnreportedMinutesHT": 42,
+                "absencePartialUnreportedMinutesVT": 42,
+                "absencePartialReportedMinutesHT": 42,
+                "absencePartialReportedMinutesVT": 42
               },
               null
             ],
@@ -14093,7 +14193,17 @@
                 "startDate": "2024-01-15",
                 "endDate": "2024-01-15",
                 "archiveYear": "example",
-                "archivedAt": "2024-01-15T10:30:00Z"
+                "archivedAt": "2024-01-15T10:30:00Z",
+                "attendanceMinutesHT": 42,
+                "attendanceMinutesVT": 42,
+                "absenceUnreportedMinutesHT": 42,
+                "absenceUnreportedMinutesVT": 42,
+                "absenceReportedMinutesHT": 42,
+                "absenceReportedMinutesVT": 42,
+                "absencePartialUnreportedMinutesHT": 42,
+                "absencePartialUnreportedMinutesVT": 42,
+                "absencePartialReportedMinutesHT": 42,
+                "absencePartialReportedMinutesVT": 42
               },
               null
             ],
@@ -14115,7 +14225,17 @@
                 "childcareMaxHours": 42,
                 "startDate": "2024-01-15",
                 "endDate": "2024-01-15",
-                "archivedAt": "2024-01-15T10:30:00Z"
+                "archivedAt": "2024-01-15T10:30:00Z",
+                "attendanceMinutesHT": 42,
+                "attendanceMinutesVT": 42,
+                "absenceUnreportedMinutesHT": 42,
+                "absenceUnreportedMinutesVT": 42,
+                "absenceReportedMinutesHT": 42,
+                "absenceReportedMinutesVT": 42,
+                "absencePartialUnreportedMinutesHT": 42,
+                "absencePartialUnreportedMinutesVT": 42,
+                "absencePartialReportedMinutesHT": 42,
+                "absencePartialReportedMinutesVT": 42
               },
               null
             ],
@@ -14137,7 +14257,17 @@
                 "childcareMaxHours": 42,
                 "startDate": "2024-01-15",
                 "endDate": "2024-01-15",
-                "archivedAt": "2024-01-15T10:30:00Z"
+                "archivedAt": "2024-01-15T10:30:00Z",
+                "attendanceMinutesHT": 42,
+                "attendanceMinutesVT": 42,
+                "absenceUnreportedMinutesHT": 42,
+                "absenceUnreportedMinutesVT": 42,
+                "absenceReportedMinutesHT": 42,
+                "absenceReportedMinutesVT": 42,
+                "absencePartialUnreportedMinutesHT": 42,
+                "absencePartialUnreportedMinutesVT": 42,
+                "absencePartialReportedMinutesHT": 42,
+                "absencePartialReportedMinutesVT": 42
               },
               null
             ],
@@ -14159,7 +14289,17 @@
                 "childcareMaxHours": 42,
                 "startDate": "2024-01-15",
                 "endDate": "2024-01-15",
-                "archivedAt": "2024-01-15T10:30:00Z"
+                "archivedAt": "2024-01-15T10:30:00Z",
+                "attendanceMinutesHT": 42,
+                "attendanceMinutesVT": 42,
+                "absenceUnreportedMinutesHT": 42,
+                "absenceUnreportedMinutesVT": 42,
+                "absenceReportedMinutesHT": 42,
+                "absenceReportedMinutesVT": 42,
+                "absencePartialUnreportedMinutesHT": 42,
+                "absencePartialUnreportedMinutesVT": 42,
+                "absencePartialReportedMinutesHT": 42,
+                "absencePartialReportedMinutesVT": 42
               },
               null
             ],
@@ -14181,7 +14321,17 @@
                 "childcareMaxHours": 42,
                 "startDate": "2024-01-15",
                 "endDate": "2024-01-15",
-                "archivedAt": "2024-01-15T10:30:00Z"
+                "archivedAt": "2024-01-15T10:30:00Z",
+                "attendanceMinutesHT": 42,
+                "attendanceMinutesVT": 42,
+                "absenceUnreportedMinutesHT": 42,
+                "absenceUnreportedMinutesVT": 42,
+                "absenceReportedMinutesHT": 42,
+                "absenceReportedMinutesVT": 42,
+                "absencePartialUnreportedMinutesHT": 42,
+                "absencePartialUnreportedMinutesVT": 42,
+                "absencePartialReportedMinutesHT": 42,
+                "absencePartialReportedMinutesVT": 42
               },
               null
             ],
@@ -14253,6 +14403,36 @@
                 ],
                 "archiveYear": [
                   "example"
+                ],
+                "attendanceMinutesHT": [
+                  42
+                ],
+                "attendanceMinutesVT": [
+                  42
+                ],
+                "absenceUnreportedMinutesHT": [
+                  42
+                ],
+                "absenceUnreportedMinutesVT": [
+                  42
+                ],
+                "absenceReportedMinutesHT": [
+                  42
+                ],
+                "absenceReportedMinutesVT": [
+                  42
+                ],
+                "absencePartialUnreportedMinutesHT": [
+                  42
+                ],
+                "absencePartialUnreportedMinutesVT": [
+                  42
+                ],
+                "absencePartialReportedMinutesHT": [
+                  42
+                ],
+                "absencePartialReportedMinutesVT": [
+                  42
                 ]
               },
               null
@@ -14325,6 +14505,36 @@
                 ],
                 "archiveYear": [
                   "example"
+                ],
+                "attendanceMinutesHT": [
+                  42
+                ],
+                "attendanceMinutesVT": [
+                  42
+                ],
+                "absenceUnreportedMinutesHT": [
+                  42
+                ],
+                "absenceUnreportedMinutesVT": [
+                  42
+                ],
+                "absenceReportedMinutesHT": [
+                  42
+                ],
+                "absenceReportedMinutesVT": [
+                  42
+                ],
+                "absencePartialUnreportedMinutesHT": [
+                  42
+                ],
+                "absencePartialUnreportedMinutesVT": [
+                  42
+                ],
+                "absencePartialReportedMinutesHT": [
+                  42
+                ],
+                "absencePartialReportedMinutesVT": [
+                  42
                 ]
               },
               null
@@ -14401,7 +14611,17 @@
                 "modernLanguageInLanguageChoice": true,
                 "endDate": true,
                 "archiveYear": true,
-                "archivedAt": true
+                "archivedAt": true,
+                "attendanceMinutesHT": true,
+                "attendanceMinutesVT": true,
+                "absenceUnreportedMinutesHT": true,
+                "absenceUnreportedMinutesVT": true,
+                "absenceReportedMinutesHT": true,
+                "absenceReportedMinutesVT": true,
+                "absencePartialUnreportedMinutesHT": true,
+                "absencePartialUnreportedMinutesVT": true,
+                "absencePartialReportedMinutesHT": true,
+                "absencePartialReportedMinutesVT": true
               },
               null
             ],
@@ -14433,7 +14653,17 @@
                 "modernLanguageInLanguageChoice": true,
                 "endDate": true,
                 "archiveYear": true,
-                "archivedAt": true
+                "archivedAt": true,
+                "attendanceMinutesHT": true,
+                "attendanceMinutesVT": true,
+                "absenceUnreportedMinutesHT": true,
+                "absenceUnreportedMinutesVT": true,
+                "absenceReportedMinutesHT": true,
+                "absenceReportedMinutesVT": true,
+                "absencePartialUnreportedMinutesHT": true,
+                "absencePartialUnreportedMinutesVT": true,
+                "absencePartialReportedMinutesHT": true,
+                "absencePartialReportedMinutesVT": true
               },
               null
             ],
@@ -14477,7 +14707,17 @@
                     "startDate": "2024-01-15",
                     "endDate": "2024-01-15",
                     "archiveYear": "example",
-                    "archivedAt": "2024-01-15T10:30:00Z"
+                    "archivedAt": "2024-01-15T10:30:00Z",
+                    "attendanceMinutesHT": 42,
+                    "attendanceMinutesVT": 42,
+                    "absenceUnreportedMinutesHT": 42,
+                    "absenceUnreportedMinutesVT": 42,
+                    "absenceReportedMinutesHT": 42,
+                    "absenceReportedMinutesVT": 42,
+                    "absencePartialUnreportedMinutesHT": 42,
+                    "absencePartialUnreportedMinutesVT": 42,
+                    "absencePartialReportedMinutesHT": 42,
+                    "absencePartialReportedMinutesVT": 42
                   },
                   "notEquals": {
                     "id": "123e4567-e89b-12d3-a456-426614174000",
@@ -14504,7 +14744,17 @@
                     "startDate": "2024-01-15",
                     "endDate": "2024-01-15",
                     "archiveYear": "example",
-                    "archivedAt": "2024-01-15T10:30:00Z"
+                    "archivedAt": "2024-01-15T10:30:00Z",
+                    "attendanceMinutesHT": 42,
+                    "attendanceMinutesVT": 42,
+                    "absenceUnreportedMinutesHT": 42,
+                    "absenceUnreportedMinutesVT": 42,
+                    "absenceReportedMinutesHT": 42,
+                    "absenceReportedMinutesVT": 42,
+                    "absencePartialUnreportedMinutesHT": 42,
+                    "absencePartialUnreportedMinutesVT": 42,
+                    "absencePartialReportedMinutesHT": 42,
+                    "absencePartialReportedMinutesVT": 42
                   },
                   "greaterThan": {
                     "meta": {
@@ -14514,7 +14764,17 @@
                     "childcareMaxHours": 42,
                     "startDate": "2024-01-15",
                     "endDate": "2024-01-15",
-                    "archivedAt": "2024-01-15T10:30:00Z"
+                    "archivedAt": "2024-01-15T10:30:00Z",
+                    "attendanceMinutesHT": 42,
+                    "attendanceMinutesVT": 42,
+                    "absenceUnreportedMinutesHT": 42,
+                    "absenceUnreportedMinutesVT": 42,
+                    "absenceReportedMinutesHT": 42,
+                    "absenceReportedMinutesVT": 42,
+                    "absencePartialUnreportedMinutesHT": 42,
+                    "absencePartialUnreportedMinutesVT": 42,
+                    "absencePartialReportedMinutesHT": 42,
+                    "absencePartialReportedMinutesVT": 42
                   },
                   "smallerThan": {
                     "meta": {
@@ -14524,7 +14784,17 @@
                     "childcareMaxHours": 42,
                     "startDate": "2024-01-15",
                     "endDate": "2024-01-15",
-                    "archivedAt": "2024-01-15T10:30:00Z"
+                    "archivedAt": "2024-01-15T10:30:00Z",
+                    "attendanceMinutesHT": 42,
+                    "attendanceMinutesVT": 42,
+                    "absenceUnreportedMinutesHT": 42,
+                    "absenceUnreportedMinutesVT": 42,
+                    "absenceReportedMinutesHT": 42,
+                    "absenceReportedMinutesVT": 42,
+                    "absencePartialUnreportedMinutesHT": 42,
+                    "absencePartialUnreportedMinutesVT": 42,
+                    "absencePartialReportedMinutesHT": 42,
+                    "absencePartialReportedMinutesVT": 42
                   },
                   "greaterOrEqual": {
                     "meta": {
@@ -14534,7 +14804,17 @@
                     "childcareMaxHours": 42,
                     "startDate": "2024-01-15",
                     "endDate": "2024-01-15",
-                    "archivedAt": "2024-01-15T10:30:00Z"
+                    "archivedAt": "2024-01-15T10:30:00Z",
+                    "attendanceMinutesHT": 42,
+                    "attendanceMinutesVT": 42,
+                    "absenceUnreportedMinutesHT": 42,
+                    "absenceUnreportedMinutesVT": 42,
+                    "absenceReportedMinutesHT": 42,
+                    "absenceReportedMinutesVT": 42,
+                    "absencePartialUnreportedMinutesHT": 42,
+                    "absencePartialUnreportedMinutesVT": 42,
+                    "absencePartialReportedMinutesHT": 42,
+                    "absencePartialReportedMinutesVT": 42
                   },
                   "smallerOrEqual": {
                     "meta": {
@@ -14544,7 +14824,17 @@
                     "childcareMaxHours": 42,
                     "startDate": "2024-01-15",
                     "endDate": "2024-01-15",
-                    "archivedAt": "2024-01-15T10:30:00Z"
+                    "archivedAt": "2024-01-15T10:30:00Z",
+                    "attendanceMinutesHT": 42,
+                    "attendanceMinutesVT": 42,
+                    "absenceUnreportedMinutesHT": 42,
+                    "absenceUnreportedMinutesVT": 42,
+                    "absenceReportedMinutesHT": 42,
+                    "absenceReportedMinutesVT": 42,
+                    "absencePartialUnreportedMinutesHT": 42,
+                    "absencePartialUnreportedMinutesVT": 42,
+                    "absencePartialReportedMinutesHT": 42,
+                    "absencePartialReportedMinutesVT": 42
                   },
                   "contains": {
                     "id": [
@@ -14604,6 +14894,36 @@
                     ],
                     "archiveYear": [
                       "example"
+                    ],
+                    "attendanceMinutesHT": [
+                      42
+                    ],
+                    "attendanceMinutesVT": [
+                      42
+                    ],
+                    "absenceUnreportedMinutesHT": [
+                      42
+                    ],
+                    "absenceUnreportedMinutesVT": [
+                      42
+                    ],
+                    "absenceReportedMinutesHT": [
+                      42
+                    ],
+                    "absenceReportedMinutesVT": [
+                      42
+                    ],
+                    "absencePartialUnreportedMinutesHT": [
+                      42
+                    ],
+                    "absencePartialUnreportedMinutesVT": [
+                      42
+                    ],
+                    "absencePartialReportedMinutesHT": [
+                      42
+                    ],
+                    "absencePartialReportedMinutesVT": [
+                      42
                     ]
                   },
                   "notContains": {
@@ -14664,6 +14984,36 @@
                     ],
                     "archiveYear": [
                       "example"
+                    ],
+                    "attendanceMinutesHT": [
+                      42
+                    ],
+                    "attendanceMinutesVT": [
+                      42
+                    ],
+                    "absenceUnreportedMinutesHT": [
+                      42
+                    ],
+                    "absenceUnreportedMinutesVT": [
+                      42
+                    ],
+                    "absenceReportedMinutesHT": [
+                      42
+                    ],
+                    "absenceReportedMinutesVT": [
+                      42
+                    ],
+                    "absencePartialUnreportedMinutesHT": [
+                      42
+                    ],
+                    "absencePartialUnreportedMinutesVT": [
+                      42
+                    ],
+                    "absencePartialReportedMinutesHT": [
+                      42
+                    ],
+                    "absencePartialReportedMinutesVT": [
+                      42
                     ]
                   },
                   "like": {
@@ -14704,7 +15054,17 @@
                     "modernLanguageInLanguageChoice": true,
                     "endDate": true,
                     "archiveYear": true,
-                    "archivedAt": true
+                    "archivedAt": true,
+                    "attendanceMinutesHT": true,
+                    "attendanceMinutesVT": true,
+                    "absenceUnreportedMinutesHT": true,
+                    "absenceUnreportedMinutesVT": true,
+                    "absenceReportedMinutesHT": true,
+                    "absenceReportedMinutesVT": true,
+                    "absencePartialUnreportedMinutesHT": true,
+                    "absencePartialUnreportedMinutesVT": true,
+                    "absencePartialReportedMinutesHT": true,
+                    "absencePartialReportedMinutesVT": true
                   },
                   "notNull": {
                     "meta": {
@@ -14724,7 +15084,17 @@
                     "modernLanguageInLanguageChoice": true,
                     "endDate": true,
                     "archiveYear": true,
-                    "archivedAt": true
+                    "archivedAt": true,
+                    "attendanceMinutesHT": true,
+                    "attendanceMinutesVT": true,
+                    "absenceUnreportedMinutesHT": true,
+                    "absenceUnreportedMinutesVT": true,
+                    "absenceReportedMinutesHT": true,
+                    "absenceReportedMinutesVT": true,
+                    "absencePartialUnreportedMinutesHT": true,
+                    "absencePartialUnreportedMinutesVT": true,
+                    "absencePartialReportedMinutesHT": true,
+                    "absencePartialReportedMinutesVT": true
                   },
                   "orCondition": true
                 }
@@ -14949,6 +15319,96 @@
             "format": "date-time",
             "description": "The timestamp the placement was archived for the student",
             "nullable": true
+          },
+          "attendanceMinutesHT": {
+            "type": "integer",
+            "examples": [
+              42,
+              null
+            ],
+            "description": "Minutes of presence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null.",
+            "nullable": true
+          },
+          "attendanceMinutesVT": {
+            "type": "integer",
+            "examples": [
+              42,
+              null
+            ],
+            "description": "Minutes of presence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes.",
+            "nullable": true
+          },
+          "absenceUnreportedMinutesHT": {
+            "type": "integer",
+            "examples": [
+              42,
+              null
+            ],
+            "description": "Minutes of unreported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null.",
+            "nullable": true
+          },
+          "absenceUnreportedMinutesVT": {
+            "type": "integer",
+            "examples": [
+              42,
+              null
+            ],
+            "description": "Minutes of unreported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes.",
+            "nullable": true
+          },
+          "absenceReportedMinutesHT": {
+            "type": "integer",
+            "examples": [
+              42,
+              null
+            ],
+            "description": "Minutes of reported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null.",
+            "nullable": true
+          },
+          "absenceReportedMinutesVT": {
+            "type": "integer",
+            "examples": [
+              42,
+              null
+            ],
+            "description": "Minutes of reported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes.",
+            "nullable": true
+          },
+          "absencePartialUnreportedMinutesHT": {
+            "type": "integer",
+            "examples": [
+              42,
+              null
+            ],
+            "description": "Minutes of partial unreported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null.",
+            "nullable": true
+          },
+          "absencePartialUnreportedMinutesVT": {
+            "type": "integer",
+            "examples": [
+              42,
+              null
+            ],
+            "description": "Minutes of partial unreported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes.",
+            "nullable": true
+          },
+          "absencePartialReportedMinutesHT": {
+            "type": "integer",
+            "examples": [
+              42,
+              null
+            ],
+            "description": "Minutes of partial reported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null.",
+            "nullable": true
+          },
+          "absencePartialReportedMinutesVT": {
+            "type": "integer",
+            "examples": [
+              42,
+              null
+            ],
+            "description": "Minutes of partial reported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes.",
+            "nullable": true
           }
         },
         "description": "Equality/Inequality filter fields for StudentPlacement"
@@ -15018,6 +15478,96 @@
             ],
             "format": "date-time",
             "description": "The timestamp the placement was archived for the student",
+            "nullable": true
+          },
+          "attendanceMinutesHT": {
+            "type": "integer",
+            "examples": [
+              42,
+              null
+            ],
+            "description": "Minutes of presence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null.",
+            "nullable": true
+          },
+          "attendanceMinutesVT": {
+            "type": "integer",
+            "examples": [
+              42,
+              null
+            ],
+            "description": "Minutes of presence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes.",
+            "nullable": true
+          },
+          "absenceUnreportedMinutesHT": {
+            "type": "integer",
+            "examples": [
+              42,
+              null
+            ],
+            "description": "Minutes of unreported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null.",
+            "nullable": true
+          },
+          "absenceUnreportedMinutesVT": {
+            "type": "integer",
+            "examples": [
+              42,
+              null
+            ],
+            "description": "Minutes of unreported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes.",
+            "nullable": true
+          },
+          "absenceReportedMinutesHT": {
+            "type": "integer",
+            "examples": [
+              42,
+              null
+            ],
+            "description": "Minutes of reported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null.",
+            "nullable": true
+          },
+          "absenceReportedMinutesVT": {
+            "type": "integer",
+            "examples": [
+              42,
+              null
+            ],
+            "description": "Minutes of reported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes.",
+            "nullable": true
+          },
+          "absencePartialUnreportedMinutesHT": {
+            "type": "integer",
+            "examples": [
+              42,
+              null
+            ],
+            "description": "Minutes of partial unreported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null.",
+            "nullable": true
+          },
+          "absencePartialUnreportedMinutesVT": {
+            "type": "integer",
+            "examples": [
+              42,
+              null
+            ],
+            "description": "Minutes of partial unreported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes.",
+            "nullable": true
+          },
+          "absencePartialReportedMinutesHT": {
+            "type": "integer",
+            "examples": [
+              42,
+              null
+            ],
+            "description": "Minutes of partial reported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null.",
+            "nullable": true
+          },
+          "absencePartialReportedMinutesVT": {
+            "type": "integer",
+            "examples": [
+              42,
+              null
+            ],
+            "description": "Minutes of partial reported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes.",
             "nullable": true
           }
         },
@@ -15271,6 +15821,126 @@
               "type": "string"
             },
             "description": "The year the placement was archived for the student, in the format YYYY_YYYY where the first year is the autumn and the second year is the spring."
+          },
+          "attendanceMinutesHT": {
+            "type": "array",
+            "examples": [
+              [
+                42
+              ]
+            ],
+            "items": {
+              "type": "integer"
+            },
+            "description": "Minutes of presence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."
+          },
+          "attendanceMinutesVT": {
+            "type": "array",
+            "examples": [
+              [
+                42
+              ]
+            ],
+            "items": {
+              "type": "integer"
+            },
+            "description": "Minutes of presence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."
+          },
+          "absenceUnreportedMinutesHT": {
+            "type": "array",
+            "examples": [
+              [
+                42
+              ]
+            ],
+            "items": {
+              "type": "integer"
+            },
+            "description": "Minutes of unreported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."
+          },
+          "absenceUnreportedMinutesVT": {
+            "type": "array",
+            "examples": [
+              [
+                42
+              ]
+            ],
+            "items": {
+              "type": "integer"
+            },
+            "description": "Minutes of unreported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."
+          },
+          "absenceReportedMinutesHT": {
+            "type": "array",
+            "examples": [
+              [
+                42
+              ]
+            ],
+            "items": {
+              "type": "integer"
+            },
+            "description": "Minutes of reported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."
+          },
+          "absenceReportedMinutesVT": {
+            "type": "array",
+            "examples": [
+              [
+                42
+              ]
+            ],
+            "items": {
+              "type": "integer"
+            },
+            "description": "Minutes of reported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."
+          },
+          "absencePartialUnreportedMinutesHT": {
+            "type": "array",
+            "examples": [
+              [
+                42
+              ]
+            ],
+            "items": {
+              "type": "integer"
+            },
+            "description": "Minutes of partial unreported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."
+          },
+          "absencePartialUnreportedMinutesVT": {
+            "type": "array",
+            "examples": [
+              [
+                42
+              ]
+            ],
+            "items": {
+              "type": "integer"
+            },
+            "description": "Minutes of partial unreported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."
+          },
+          "absencePartialReportedMinutesHT": {
+            "type": "array",
+            "examples": [
+              [
+                42
+              ]
+            ],
+            "items": {
+              "type": "integer"
+            },
+            "description": "Minutes of partial reported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null."
+          },
+          "absencePartialReportedMinutesVT": {
+            "type": "array",
+            "examples": [
+              [
+                42
+              ]
+            ],
+            "items": {
+              "type": "integer"
+            },
+            "description": "Minutes of partial reported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes."
           }
         },
         "description": "Contains filter fields for StudentPlacement"
@@ -15457,6 +16127,96 @@
               null
             ],
             "description": "The timestamp the placement was archived for the student",
+            "nullable": true
+          },
+          "attendanceMinutesHT": {
+            "type": "boolean",
+            "examples": [
+              true,
+              null
+            ],
+            "description": "Minutes of presence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null.",
+            "nullable": true
+          },
+          "attendanceMinutesVT": {
+            "type": "boolean",
+            "examples": [
+              true,
+              null
+            ],
+            "description": "Minutes of presence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes.",
+            "nullable": true
+          },
+          "absenceUnreportedMinutesHT": {
+            "type": "boolean",
+            "examples": [
+              true,
+              null
+            ],
+            "description": "Minutes of unreported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null.",
+            "nullable": true
+          },
+          "absenceUnreportedMinutesVT": {
+            "type": "boolean",
+            "examples": [
+              true,
+              null
+            ],
+            "description": "Minutes of unreported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes.",
+            "nullable": true
+          },
+          "absenceReportedMinutesHT": {
+            "type": "boolean",
+            "examples": [
+              true,
+              null
+            ],
+            "description": "Minutes of reported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null.",
+            "nullable": true
+          },
+          "absenceReportedMinutesVT": {
+            "type": "boolean",
+            "examples": [
+              true,
+              null
+            ],
+            "description": "Minutes of reported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes.",
+            "nullable": true
+          },
+          "absencePartialUnreportedMinutesHT": {
+            "type": "boolean",
+            "examples": [
+              true,
+              null
+            ],
+            "description": "Minutes of partial unreported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null.",
+            "nullable": true
+          },
+          "absencePartialUnreportedMinutesVT": {
+            "type": "boolean",
+            "examples": [
+              true,
+              null
+            ],
+            "description": "Minutes of partial unreported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes.",
+            "nullable": true
+          },
+          "absencePartialReportedMinutesHT": {
+            "type": "boolean",
+            "examples": [
+              true,
+              null
+            ],
+            "description": "Minutes of partial reported absence in the autumn term (HT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, HT minutes are included in the corresponding VT field and this field is null.",
+            "nullable": true
+          },
+          "absencePartialReportedMinutesVT": {
+            "type": "boolean",
+            "examples": [
+              true,
+              null
+            ],
+            "description": "Minutes of partial reported absence in the spring term (VT). Recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. For placements archived before attendance was split by term, this total also includes HT minutes.",
             "nullable": true
           }
         },
@@ -22460,7 +23220,17 @@
                   "startDate": "2024-08-01",
                   "endDate": "2025-08-01",
                   "archiveYear": "2024_2025",
-                  "archivedAt": "2024-08-01T00:00:00Z"
+                  "archivedAt": "2024-08-01T00:00:00Z",
+                  "attendanceMinutesHT": 240,
+                  "attendanceMinutesVT": 240,
+                  "absenceUnreportedMinutesHT": 45,
+                  "absenceUnreportedMinutesVT": 45,
+                  "absenceReportedMinutesHT": 30,
+                  "absenceReportedMinutesVT": 30,
+                  "absencePartialUnreportedMinutesHT": 15,
+                  "absencePartialUnreportedMinutesVT": 15,
+                  "absencePartialReportedMinutesHT": 10,
+                  "absencePartialReportedMinutesVT": 10
                 }
               }
             }
@@ -22538,7 +23308,17 @@
                   "startDate": "2024-08-01",
                   "endDate": "2025-08-01",
                   "archiveYear": "2024_2025",
-                  "archivedAt": "2024-08-01T00:00:00Z"
+                  "archivedAt": "2024-08-01T00:00:00Z",
+                  "attendanceMinutesHT": 240,
+                  "attendanceMinutesVT": 240,
+                  "absenceUnreportedMinutesHT": 45,
+                  "absenceUnreportedMinutesVT": 45,
+                  "absenceReportedMinutesHT": 30,
+                  "absenceReportedMinutesVT": 30,
+                  "absencePartialUnreportedMinutesHT": 15,
+                  "absencePartialUnreportedMinutesVT": 15,
+                  "absencePartialReportedMinutesHT": 10,
+                  "absencePartialReportedMinutesVT": 10
                 }
               }
             }
@@ -22616,7 +23396,17 @@
                   "startDate": "2024-08-01",
                   "endDate": "2025-08-01",
                   "archiveYear": "2024_2025",
-                  "archivedAt": "2024-08-01T00:00:00Z"
+                  "archivedAt": "2024-08-01T00:00:00Z",
+                  "attendanceMinutesHT": 240,
+                  "attendanceMinutesVT": 240,
+                  "absenceUnreportedMinutesHT": 45,
+                  "absenceUnreportedMinutesVT": 45,
+                  "absenceReportedMinutesHT": 30,
+                  "absenceReportedMinutesVT": 30,
+                  "absencePartialUnreportedMinutesHT": 15,
+                  "absencePartialUnreportedMinutesVT": 15,
+                  "absencePartialReportedMinutesHT": 10,
+                  "absencePartialReportedMinutesVT": 10
                 }
               }
             }
@@ -22764,7 +23554,17 @@
                   "startDate": "2024-08-01",
                   "endDate": "2025-08-01",
                   "archiveYear": "2024_2025",
-                  "archivedAt": "2024-08-01T00:00:00Z"
+                  "archivedAt": "2024-08-01T00:00:00Z",
+                  "attendanceMinutesHT": 240,
+                  "attendanceMinutesVT": 240,
+                  "absenceUnreportedMinutesHT": 45,
+                  "absenceUnreportedMinutesVT": 45,
+                  "absenceReportedMinutesHT": 30,
+                  "absenceReportedMinutesVT": 30,
+                  "absencePartialUnreportedMinutesHT": 15,
+                  "absencePartialUnreportedMinutesVT": 15,
+                  "absencePartialReportedMinutesHT": 10,
+                  "absencePartialReportedMinutesVT": 10
                 }
               }
             }
@@ -22912,7 +23712,17 @@
                   "startDate": "2024-08-01",
                   "endDate": "2025-08-01",
                   "archiveYear": "2024_2025",
-                  "archivedAt": "2024-08-01T00:00:00Z"
+                  "archivedAt": "2024-08-01T00:00:00Z",
+                  "attendanceMinutesHT": 240,
+                  "attendanceMinutesVT": 240,
+                  "absenceUnreportedMinutesHT": 45,
+                  "absenceUnreportedMinutesVT": 45,
+                  "absenceReportedMinutesHT": 30,
+                  "absenceReportedMinutesVT": 30,
+                  "absencePartialUnreportedMinutesHT": 15,
+                  "absencePartialUnreportedMinutesVT": 15,
+                  "absencePartialReportedMinutesHT": 10,
+                  "absencePartialReportedMinutesVT": 10
                 }
               }
             }
@@ -22987,7 +23797,17 @@
                         "startDate": "2024-08-01",
                         "endDate": "2025-08-01",
                         "archiveYear": "2024_2025",
-                        "archivedAt": "2024-08-01T00:00:00Z"
+                        "archivedAt": "2024-08-01T00:00:00Z",
+                        "attendanceMinutesHT": 240,
+                        "attendanceMinutesVT": 240,
+                        "absenceUnreportedMinutesHT": 45,
+                        "absenceUnreportedMinutesVT": 45,
+                        "absenceReportedMinutesHT": 30,
+                        "absenceReportedMinutesVT": 30,
+                        "absencePartialUnreportedMinutesHT": 15,
+                        "absencePartialUnreportedMinutesVT": 15,
+                        "absencePartialReportedMinutesHT": 10,
+                        "absencePartialReportedMinutesVT": 10
                       }
                     ]
                   ],
@@ -23050,7 +23870,17 @@
                       "startDate": "2024-08-01",
                       "endDate": "2025-08-01",
                       "archiveYear": "2024_2025",
-                      "archivedAt": "2024-08-01T00:00:00Z"
+                      "archivedAt": "2024-08-01T00:00:00Z",
+                      "attendanceMinutesHT": 240,
+                      "attendanceMinutesVT": 240,
+                      "absenceUnreportedMinutesHT": 45,
+                      "absenceUnreportedMinutesVT": 45,
+                      "absenceReportedMinutesHT": 30,
+                      "absenceReportedMinutesVT": 30,
+                      "absencePartialUnreportedMinutesHT": 15,
+                      "absencePartialUnreportedMinutesVT": 15,
+                      "absencePartialReportedMinutesHT": 10,
+                      "absencePartialReportedMinutesVT": 10
                     }
                   ],
                   "pagination": {
@@ -23132,7 +23962,17 @@
                         "startDate": "2024-08-01",
                         "endDate": "2025-08-01",
                         "archiveYear": "2024_2025",
-                        "archivedAt": "2024-08-01T00:00:00Z"
+                        "archivedAt": "2024-08-01T00:00:00Z",
+                        "attendanceMinutesHT": 240,
+                        "attendanceMinutesVT": 240,
+                        "absenceUnreportedMinutesHT": 45,
+                        "absenceUnreportedMinutesVT": 45,
+                        "absenceReportedMinutesHT": 30,
+                        "absenceReportedMinutesVT": 30,
+                        "absencePartialUnreportedMinutesHT": 15,
+                        "absencePartialUnreportedMinutesVT": 15,
+                        "absencePartialReportedMinutesHT": 10,
+                        "absencePartialReportedMinutesVT": 10
                       }
                     ]
                   ],
@@ -23195,7 +24035,17 @@
                       "startDate": "2024-08-01",
                       "endDate": "2025-08-01",
                       "archiveYear": "2024_2025",
-                      "archivedAt": "2024-08-01T00:00:00Z"
+                      "archivedAt": "2024-08-01T00:00:00Z",
+                      "attendanceMinutesHT": 240,
+                      "attendanceMinutesVT": 240,
+                      "absenceUnreportedMinutesHT": 45,
+                      "absenceUnreportedMinutesVT": 45,
+                      "absenceReportedMinutesHT": 30,
+                      "absenceReportedMinutesVT": 30,
+                      "absencePartialUnreportedMinutesHT": 15,
+                      "absencePartialUnreportedMinutesVT": 15,
+                      "absencePartialReportedMinutesHT": 10,
+                      "absencePartialReportedMinutesVT": 10
                     }
                   ],
                   "pagination": {
@@ -31078,7 +31928,17 @@
                         "startDate": "2024-01-15",
                         "endDate": "2024-01-15",
                         "archiveYear": "example",
-                        "archivedAt": "2024-01-15T10:30:00Z"
+                        "archivedAt": "2024-01-15T10:30:00Z",
+                        "attendanceMinutesHT": 42,
+                        "attendanceMinutesVT": 42,
+                        "absenceUnreportedMinutesHT": 42,
+                        "absenceUnreportedMinutesVT": 42,
+                        "absenceReportedMinutesHT": 42,
+                        "absenceReportedMinutesVT": 42,
+                        "absencePartialUnreportedMinutesHT": 42,
+                        "absencePartialUnreportedMinutesVT": 42,
+                        "absencePartialReportedMinutesHT": 42,
+                        "absencePartialReportedMinutesVT": 42
                       },
                       "notEquals": {
                         "id": "123e4567-e89b-12d3-a456-426614174000",
@@ -31105,7 +31965,17 @@
                         "startDate": "2024-01-15",
                         "endDate": "2024-01-15",
                         "archiveYear": "example",
-                        "archivedAt": "2024-01-15T10:30:00Z"
+                        "archivedAt": "2024-01-15T10:30:00Z",
+                        "attendanceMinutesHT": 42,
+                        "attendanceMinutesVT": 42,
+                        "absenceUnreportedMinutesHT": 42,
+                        "absenceUnreportedMinutesVT": 42,
+                        "absenceReportedMinutesHT": 42,
+                        "absenceReportedMinutesVT": 42,
+                        "absencePartialUnreportedMinutesHT": 42,
+                        "absencePartialUnreportedMinutesVT": 42,
+                        "absencePartialReportedMinutesHT": 42,
+                        "absencePartialReportedMinutesVT": 42
                       },
                       "greaterThan": {
                         "meta": {
@@ -31115,7 +31985,17 @@
                         "childcareMaxHours": 42,
                         "startDate": "2024-01-15",
                         "endDate": "2024-01-15",
-                        "archivedAt": "2024-01-15T10:30:00Z"
+                        "archivedAt": "2024-01-15T10:30:00Z",
+                        "attendanceMinutesHT": 42,
+                        "attendanceMinutesVT": 42,
+                        "absenceUnreportedMinutesHT": 42,
+                        "absenceUnreportedMinutesVT": 42,
+                        "absenceReportedMinutesHT": 42,
+                        "absenceReportedMinutesVT": 42,
+                        "absencePartialUnreportedMinutesHT": 42,
+                        "absencePartialUnreportedMinutesVT": 42,
+                        "absencePartialReportedMinutesHT": 42,
+                        "absencePartialReportedMinutesVT": 42
                       },
                       "smallerThan": {
                         "meta": {
@@ -31125,7 +32005,17 @@
                         "childcareMaxHours": 42,
                         "startDate": "2024-01-15",
                         "endDate": "2024-01-15",
-                        "archivedAt": "2024-01-15T10:30:00Z"
+                        "archivedAt": "2024-01-15T10:30:00Z",
+                        "attendanceMinutesHT": 42,
+                        "attendanceMinutesVT": 42,
+                        "absenceUnreportedMinutesHT": 42,
+                        "absenceUnreportedMinutesVT": 42,
+                        "absenceReportedMinutesHT": 42,
+                        "absenceReportedMinutesVT": 42,
+                        "absencePartialUnreportedMinutesHT": 42,
+                        "absencePartialUnreportedMinutesVT": 42,
+                        "absencePartialReportedMinutesHT": 42,
+                        "absencePartialReportedMinutesVT": 42
                       },
                       "greaterOrEqual": {
                         "meta": {
@@ -31135,7 +32025,17 @@
                         "childcareMaxHours": 42,
                         "startDate": "2024-01-15",
                         "endDate": "2024-01-15",
-                        "archivedAt": "2024-01-15T10:30:00Z"
+                        "archivedAt": "2024-01-15T10:30:00Z",
+                        "attendanceMinutesHT": 42,
+                        "attendanceMinutesVT": 42,
+                        "absenceUnreportedMinutesHT": 42,
+                        "absenceUnreportedMinutesVT": 42,
+                        "absenceReportedMinutesHT": 42,
+                        "absenceReportedMinutesVT": 42,
+                        "absencePartialUnreportedMinutesHT": 42,
+                        "absencePartialUnreportedMinutesVT": 42,
+                        "absencePartialReportedMinutesHT": 42,
+                        "absencePartialReportedMinutesVT": 42
                       },
                       "smallerOrEqual": {
                         "meta": {
@@ -31145,7 +32045,17 @@
                         "childcareMaxHours": 42,
                         "startDate": "2024-01-15",
                         "endDate": "2024-01-15",
-                        "archivedAt": "2024-01-15T10:30:00Z"
+                        "archivedAt": "2024-01-15T10:30:00Z",
+                        "attendanceMinutesHT": 42,
+                        "attendanceMinutesVT": 42,
+                        "absenceUnreportedMinutesHT": 42,
+                        "absenceUnreportedMinutesVT": 42,
+                        "absenceReportedMinutesHT": 42,
+                        "absenceReportedMinutesVT": 42,
+                        "absencePartialUnreportedMinutesHT": 42,
+                        "absencePartialUnreportedMinutesVT": 42,
+                        "absencePartialReportedMinutesHT": 42,
+                        "absencePartialReportedMinutesVT": 42
                       },
                       "contains": {
                         "id": [
@@ -31205,6 +32115,36 @@
                         ],
                         "archiveYear": [
                           "example"
+                        ],
+                        "attendanceMinutesHT": [
+                          42
+                        ],
+                        "attendanceMinutesVT": [
+                          42
+                        ],
+                        "absenceUnreportedMinutesHT": [
+                          42
+                        ],
+                        "absenceUnreportedMinutesVT": [
+                          42
+                        ],
+                        "absenceReportedMinutesHT": [
+                          42
+                        ],
+                        "absenceReportedMinutesVT": [
+                          42
+                        ],
+                        "absencePartialUnreportedMinutesHT": [
+                          42
+                        ],
+                        "absencePartialUnreportedMinutesVT": [
+                          42
+                        ],
+                        "absencePartialReportedMinutesHT": [
+                          42
+                        ],
+                        "absencePartialReportedMinutesVT": [
+                          42
                         ]
                       },
                       "notContains": {
@@ -31265,6 +32205,36 @@
                         ],
                         "archiveYear": [
                           "example"
+                        ],
+                        "attendanceMinutesHT": [
+                          42
+                        ],
+                        "attendanceMinutesVT": [
+                          42
+                        ],
+                        "absenceUnreportedMinutesHT": [
+                          42
+                        ],
+                        "absenceUnreportedMinutesVT": [
+                          42
+                        ],
+                        "absenceReportedMinutesHT": [
+                          42
+                        ],
+                        "absenceReportedMinutesVT": [
+                          42
+                        ],
+                        "absencePartialUnreportedMinutesHT": [
+                          42
+                        ],
+                        "absencePartialUnreportedMinutesVT": [
+                          42
+                        ],
+                        "absencePartialReportedMinutesHT": [
+                          42
+                        ],
+                        "absencePartialReportedMinutesVT": [
+                          42
                         ]
                       },
                       "like": {
@@ -31305,7 +32275,17 @@
                         "modernLanguageInLanguageChoice": true,
                         "endDate": true,
                         "archiveYear": true,
-                        "archivedAt": true
+                        "archivedAt": true,
+                        "attendanceMinutesHT": true,
+                        "attendanceMinutesVT": true,
+                        "absenceUnreportedMinutesHT": true,
+                        "absenceUnreportedMinutesVT": true,
+                        "absenceReportedMinutesHT": true,
+                        "absenceReportedMinutesVT": true,
+                        "absencePartialUnreportedMinutesHT": true,
+                        "absencePartialUnreportedMinutesVT": true,
+                        "absencePartialReportedMinutesHT": true,
+                        "absencePartialReportedMinutesVT": true
                       },
                       "notNull": {
                         "meta": {
@@ -31325,7 +32305,17 @@
                         "modernLanguageInLanguageChoice": true,
                         "endDate": true,
                         "archiveYear": true,
-                        "archivedAt": true
+                        "archivedAt": true,
+                        "attendanceMinutesHT": true,
+                        "attendanceMinutesVT": true,
+                        "absenceUnreportedMinutesHT": true,
+                        "absenceUnreportedMinutesVT": true,
+                        "absenceReportedMinutesHT": true,
+                        "absenceReportedMinutesVT": true,
+                        "absencePartialUnreportedMinutesHT": true,
+                        "absencePartialUnreportedMinutesVT": true,
+                        "absencePartialReportedMinutesHT": true,
+                        "absencePartialReportedMinutesVT": true
                       },
                       "orCondition": true
                     }
@@ -31367,7 +32357,17 @@
                       "startDate": "2024-01-15",
                       "endDate": "2024-01-15",
                       "archiveYear": "example",
-                      "archivedAt": "2024-01-15T10:30:00Z"
+                      "archivedAt": "2024-01-15T10:30:00Z",
+                      "attendanceMinutesHT": 42,
+                      "attendanceMinutesVT": 42,
+                      "absenceUnreportedMinutesHT": 42,
+                      "absenceUnreportedMinutesVT": 42,
+                      "absenceReportedMinutesHT": 42,
+                      "absenceReportedMinutesVT": 42,
+                      "absencePartialUnreportedMinutesHT": 42,
+                      "absencePartialUnreportedMinutesVT": 42,
+                      "absencePartialReportedMinutesHT": 42,
+                      "absencePartialReportedMinutesVT": 42
                     },
                     "notEquals": {
                       "id": "123e4567-e89b-12d3-a456-426614174000",
@@ -31394,7 +32394,17 @@
                       "startDate": "2024-01-15",
                       "endDate": "2024-01-15",
                       "archiveYear": "example",
-                      "archivedAt": "2024-01-15T10:30:00Z"
+                      "archivedAt": "2024-01-15T10:30:00Z",
+                      "attendanceMinutesHT": 42,
+                      "attendanceMinutesVT": 42,
+                      "absenceUnreportedMinutesHT": 42,
+                      "absenceUnreportedMinutesVT": 42,
+                      "absenceReportedMinutesHT": 42,
+                      "absenceReportedMinutesVT": 42,
+                      "absencePartialUnreportedMinutesHT": 42,
+                      "absencePartialUnreportedMinutesVT": 42,
+                      "absencePartialReportedMinutesHT": 42,
+                      "absencePartialReportedMinutesVT": 42
                     },
                     "greaterThan": {
                       "meta": {
@@ -31404,7 +32414,17 @@
                       "childcareMaxHours": 42,
                       "startDate": "2024-01-15",
                       "endDate": "2024-01-15",
-                      "archivedAt": "2024-01-15T10:30:00Z"
+                      "archivedAt": "2024-01-15T10:30:00Z",
+                      "attendanceMinutesHT": 42,
+                      "attendanceMinutesVT": 42,
+                      "absenceUnreportedMinutesHT": 42,
+                      "absenceUnreportedMinutesVT": 42,
+                      "absenceReportedMinutesHT": 42,
+                      "absenceReportedMinutesVT": 42,
+                      "absencePartialUnreportedMinutesHT": 42,
+                      "absencePartialUnreportedMinutesVT": 42,
+                      "absencePartialReportedMinutesHT": 42,
+                      "absencePartialReportedMinutesVT": 42
                     },
                     "smallerThan": {
                       "meta": {
@@ -31414,7 +32434,17 @@
                       "childcareMaxHours": 42,
                       "startDate": "2024-01-15",
                       "endDate": "2024-01-15",
-                      "archivedAt": "2024-01-15T10:30:00Z"
+                      "archivedAt": "2024-01-15T10:30:00Z",
+                      "attendanceMinutesHT": 42,
+                      "attendanceMinutesVT": 42,
+                      "absenceUnreportedMinutesHT": 42,
+                      "absenceUnreportedMinutesVT": 42,
+                      "absenceReportedMinutesHT": 42,
+                      "absenceReportedMinutesVT": 42,
+                      "absencePartialUnreportedMinutesHT": 42,
+                      "absencePartialUnreportedMinutesVT": 42,
+                      "absencePartialReportedMinutesHT": 42,
+                      "absencePartialReportedMinutesVT": 42
                     },
                     "greaterOrEqual": {
                       "meta": {
@@ -31424,7 +32454,17 @@
                       "childcareMaxHours": 42,
                       "startDate": "2024-01-15",
                       "endDate": "2024-01-15",
-                      "archivedAt": "2024-01-15T10:30:00Z"
+                      "archivedAt": "2024-01-15T10:30:00Z",
+                      "attendanceMinutesHT": 42,
+                      "attendanceMinutesVT": 42,
+                      "absenceUnreportedMinutesHT": 42,
+                      "absenceUnreportedMinutesVT": 42,
+                      "absenceReportedMinutesHT": 42,
+                      "absenceReportedMinutesVT": 42,
+                      "absencePartialUnreportedMinutesHT": 42,
+                      "absencePartialUnreportedMinutesVT": 42,
+                      "absencePartialReportedMinutesHT": 42,
+                      "absencePartialReportedMinutesVT": 42
                     },
                     "smallerOrEqual": {
                       "meta": {
@@ -31434,7 +32474,17 @@
                       "childcareMaxHours": 42,
                       "startDate": "2024-01-15",
                       "endDate": "2024-01-15",
-                      "archivedAt": "2024-01-15T10:30:00Z"
+                      "archivedAt": "2024-01-15T10:30:00Z",
+                      "attendanceMinutesHT": 42,
+                      "attendanceMinutesVT": 42,
+                      "absenceUnreportedMinutesHT": 42,
+                      "absenceUnreportedMinutesVT": 42,
+                      "absenceReportedMinutesHT": 42,
+                      "absenceReportedMinutesVT": 42,
+                      "absencePartialUnreportedMinutesHT": 42,
+                      "absencePartialUnreportedMinutesVT": 42,
+                      "absencePartialReportedMinutesHT": 42,
+                      "absencePartialReportedMinutesVT": 42
                     },
                     "contains": {
                       "id": [
@@ -31494,6 +32544,36 @@
                       ],
                       "archiveYear": [
                         "example"
+                      ],
+                      "attendanceMinutesHT": [
+                        42
+                      ],
+                      "attendanceMinutesVT": [
+                        42
+                      ],
+                      "absenceUnreportedMinutesHT": [
+                        42
+                      ],
+                      "absenceUnreportedMinutesVT": [
+                        42
+                      ],
+                      "absenceReportedMinutesHT": [
+                        42
+                      ],
+                      "absenceReportedMinutesVT": [
+                        42
+                      ],
+                      "absencePartialUnreportedMinutesHT": [
+                        42
+                      ],
+                      "absencePartialUnreportedMinutesVT": [
+                        42
+                      ],
+                      "absencePartialReportedMinutesHT": [
+                        42
+                      ],
+                      "absencePartialReportedMinutesVT": [
+                        42
                       ]
                     },
                     "notContains": {
@@ -31554,6 +32634,36 @@
                       ],
                       "archiveYear": [
                         "example"
+                      ],
+                      "attendanceMinutesHT": [
+                        42
+                      ],
+                      "attendanceMinutesVT": [
+                        42
+                      ],
+                      "absenceUnreportedMinutesHT": [
+                        42
+                      ],
+                      "absenceUnreportedMinutesVT": [
+                        42
+                      ],
+                      "absenceReportedMinutesHT": [
+                        42
+                      ],
+                      "absenceReportedMinutesVT": [
+                        42
+                      ],
+                      "absencePartialUnreportedMinutesHT": [
+                        42
+                      ],
+                      "absencePartialUnreportedMinutesVT": [
+                        42
+                      ],
+                      "absencePartialReportedMinutesHT": [
+                        42
+                      ],
+                      "absencePartialReportedMinutesVT": [
+                        42
                       ]
                     },
                     "like": {
@@ -31594,7 +32704,17 @@
                       "modernLanguageInLanguageChoice": true,
                       "endDate": true,
                       "archiveYear": true,
-                      "archivedAt": true
+                      "archivedAt": true,
+                      "attendanceMinutesHT": true,
+                      "attendanceMinutesVT": true,
+                      "absenceUnreportedMinutesHT": true,
+                      "absenceUnreportedMinutesVT": true,
+                      "absenceReportedMinutesHT": true,
+                      "absenceReportedMinutesVT": true,
+                      "absencePartialUnreportedMinutesHT": true,
+                      "absencePartialUnreportedMinutesVT": true,
+                      "absencePartialReportedMinutesHT": true,
+                      "absencePartialReportedMinutesVT": true
                     },
                     "notNull": {
                       "meta": {
@@ -31614,7 +32734,17 @@
                       "modernLanguageInLanguageChoice": true,
                       "endDate": true,
                       "archiveYear": true,
-                      "archivedAt": true
+                      "archivedAt": true,
+                      "attendanceMinutesHT": true,
+                      "attendanceMinutesVT": true,
+                      "absenceUnreportedMinutesHT": true,
+                      "absenceUnreportedMinutesVT": true,
+                      "absenceReportedMinutesHT": true,
+                      "absenceReportedMinutesVT": true,
+                      "absencePartialUnreportedMinutesHT": true,
+                      "absencePartialUnreportedMinutesVT": true,
+                      "absencePartialReportedMinutesHT": true,
+                      "absencePartialReportedMinutesVT": true
                     },
                     "orCondition": true
                   }
@@ -33134,7 +34264,7 @@
     },
     {
       "name": "StudentPlacement",
-      "description": "StudentPlacement holds the placement information about a student in a specific school."
+      "description": "StudentPlacement holds the placement information about a student in a specific school.\n\nAttendance totals are split by term: HT is the autumn term (hösttermin) and VT is the spring term (vårtermin). They are recalculated overnight from lesson attendance reports. Null means the total has not been calculated yet, not that there were no minutes. Create and PATCH ignore these fields. For placements archived before attendance was split by term, the VT totals also include HT minutes and the HT fields are null.\n"
     },
     {
       "name": "AuditEvent",

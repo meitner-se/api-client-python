@@ -1,9 +1,9 @@
-speakeasyVersion: 1.811.0
+speakeasyVersion: 1.813.4
 sources:
     Directory API:
         sourceNamespace: directory-api
-        sourceRevisionDigest: sha256:ced4490ad85ca03de8f27fd9278d6335b375b43fdb806909d4b6e3e2e6618b29
-        sourceBlobDigest: sha256:59510266b042284f95112fcdb7dd8b99c26165b725a1a7b95c3e31cffdbcf6a1
+        sourceRevisionDigest: sha256:76e5bede3b53148c970d492087d0b1e3ada9cdd8efbf0b08a1ffbab2b2810394
+        sourceBlobDigest: sha256:d5720c739162556c3cf9be5105d7c3f3064128eff0d9f628c3598c120f581df1
         tags:
             - latest
             - v1
@@ -11,10 +11,10 @@ targets:
     meitner:
         source: Directory API
         sourceNamespace: directory-api
-        sourceRevisionDigest: sha256:ced4490ad85ca03de8f27fd9278d6335b375b43fdb806909d4b6e3e2e6618b29
-        sourceBlobDigest: sha256:59510266b042284f95112fcdb7dd8b99c26165b725a1a7b95c3e31cffdbcf6a1
+        sourceRevisionDigest: sha256:76e5bede3b53148c970d492087d0b1e3ada9cdd8efbf0b08a1ffbab2b2810394
+        sourceBlobDigest: sha256:d5720c739162556c3cf9be5105d7c3f3064128eff0d9f628c3598c120f581df1
         codeSamplesNamespace: directory-api-python-code-samples
-        codeSamplesRevisionDigest: sha256:5782125b7721256c83ce12d5899fcbaef4dcdd26620527460855f28099b6d98a
+        codeSamplesRevisionDigest: sha256:0ffa4c574c5cbbaf2a35f8876a63d0093b0170cc16b1400896c0686f33009612
 workflow:
     workflowVersion: 1.0.0
     speakeasyVersion: latest
